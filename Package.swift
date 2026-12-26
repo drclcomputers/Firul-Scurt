@@ -13,10 +13,11 @@ let shell: [Target] = [
   .executableTarget(name: "FirulScurt", dependencies: ["Core"], path: "Sources/FirulScurt")       // SpriteKit + AVAudioEngine
 ]
 #else
+let icon = String((Context.packageDirectory + "/Support/windows/icon.res").map { $0 == "\\" ? "/" : $0 })   // the icon of the exe
 let shell: [Target] = [
   .target(name: "CShell", path: "Sources/CShell", linkerSettings: [.linkedLibrary("dl", .when(platforms: [.linux]))]),
   .executableTarget(name: "FirulScurt", dependencies: ["Core", "CShell"], path: "Sources/Desktop", linkerSettings: [   // SDL2
-    .unsafeFlags(["-Xlinker", "/SUBSYSTEM:WINDOWS", "-Xlinker", "/ENTRY:mainCRTStartup"], .when(platforms: [.windows]))
+    .unsafeFlags(["-Xlinker", "/SUBSYSTEM:WINDOWS", "-Xlinker", "/ENTRY:mainCRTStartup", "-Xlinker", icon], .when(platforms: [.windows]))
   ])
 ]
 #endif

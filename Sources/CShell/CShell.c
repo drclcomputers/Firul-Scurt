@@ -27,6 +27,7 @@ static void *lib_open(void) { return (void *)LoadLibraryA("SDL2.dll"); }
 static void *lib_sym(void *l, const char *n) { return (void *)GetProcAddress((HMODULE)l, n); }
 #else
 #include <dlfcn.h>
+#include "icon.h"
 #define CALL
 static void *lib_open(void) {
   const char *names[] = { "libSDL2-2.0.so.0", "libSDL2-2.0.so", "libSDL2.so" };
@@ -57,7 +58,8 @@ typedef union {
   F(int, RenderClear, (void *)) F(int, RenderCopy, (void *, void *, const Rect *, const Rect *)) F(void, RenderPresent, (void *)) \
   F(int, PollEvent, (Event *)) F(int, ShowCursor, (int)) F(int, SetWindowFullscreen, (void *, uint32_t)) F(uint32_t, GetWindowFlags, (void *)) \
   F(uint32_t, OpenAudioDevice, (const char *, int, const AudioSpec *, AudioSpec *, int)) F(void, PauseAudioDevice, (uint32_t, int)) \
-  F(int, QueueAudio, (uint32_t, const void *, uint32_t)) F(uint32_t, GetQueuedAudioSize, (uint32_t)) F(void, Delay, (uint32_t))
+  F(int, QueueAudio, (uint32_t, const void *, uint32_t)) F(uint32_t, GetQueuedAudioSize, (uint32_t)) F(void, Delay, (uint32_t)) \
+  F(void *, CreateRGBSurfaceWithFormatFrom, (void *, int, int, int, int, uint32_t)) F(void, SetWindowIcon, (void *, void *)) F(void, FreeSurface, (void *))
 #define F(r, n, a) static r (CALL *n##_) a;
 FUNCS
 #undef F
@@ -66,6 +68,17 @@ static void *win, *ren, *tex, *lines; static uint32_t dev; static int W, H; stat
 
 const char *shell_error(void) { return err; }
 static int fail(const char *what) { snprintf(err, sizeof err, "%s: %s", what, GetError_ ? GetError_() : "SDL2 was not found"); return 0; }
+
+#ifndef _WIN32
+static void set_icon(void) {
+  enum { K = 128 / ICON_SIZE, N = ICON_SIZE * K };
+  static uint32_t px[N * N];
+  for (int i = 0; i < N * N; i++) { const char *k = strchr(icon_keys, icon_rows[i / N / K][i % N / K]); px[i] = k ? icon_colours[k - icon_keys] : 0; }
+  void *s = CreateRGBSurfaceWithFormatFrom_(px, N, N, 32, N * 4, 0x16762004u); if (s) { SetWindowIcon_(win, s); FreeSurface_(s); }
+}
+#else
+static void set_icon(void) {}      // SDL uses the icon inside the exe
+#endif
 
 int shell_open(const char *title, int w, int h, int rate) {
   void *l = lib_open(); if (!l) return fail("Can't load SDL2");
@@ -78,7 +91,7 @@ int shell_open(const char *title, int w, int h, int rate) {
   W = w; H = h;
   win = CreateWindow_(title, 0x2FFF0000, 0x2FFF0000, w * 2, h * 2, 0x20u | 0x2000u);   // centred, resizable, high DPI
   if (!win) return fail("Window");
-  SetWindowMinimumSize_(win, w, h);
+  SetWindowMinimumSize_(win, w, h); set_icon();
   ren = CreateRenderer_(win, -1, 0x2u | 0x4u); if (!ren) ren = CreateRenderer_(win, -1, 0x1u);   // accelerated + vsync, else software
   if (!ren) return fail("Renderer");
   RenderSetLogicalSize_(ren, w, h);
