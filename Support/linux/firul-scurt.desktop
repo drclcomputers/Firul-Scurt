@@ -1,0 +1,12 @@
+# Copyright (c) 2026 @drclcomputers. All rights reserved.
+#
+# This work is licensed under the terms of the MIT license.
+# For a copy, see <https://opensource.org/licenses/MIT>.
+
+[Desktop Entry]
+Type=Application
+Name=Firul Scurt
+Comment=Night-shift switchboard, Romania, 1989
+Exec=firul-scurt
+Icon=firul-scurt
+Categories=Game;AdventureGame;
