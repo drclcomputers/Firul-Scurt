@@ -222,6 +222,17 @@ enum LangRO {
         Patru zile mai târziu
         Continuă - %@% parcurs
         Finaluri: %@/%@
+        FINALURI
+        Încă nedescoperit
+        Click oriunde ca să te întorci.
+        Cineva te așteaptă acasă, la frig. Uită de ea.
+        Maiorul nu se supără la nesfârșit. Vezi ce face a patra oară.
+        Un stilou bun, primit cadou, se plătește mai târziu.
+        În ultima noapte, cere ceva de citit.
+        Puține note, mulți prieteni. Iar un anumit ordin nu ajunge niciodată.
+        În zori, fă exact ce ți se spune.
+        Lângă scaunul tău e o manetă. Te-ai întrebat la ce folosește?
+        Nu ieși în față. Nici în bine, nici în rău. Doar rezistă.
         &dir
         Comitetul Județean|COMITET
         Primăria|PRIMĂRIA
@@ -1725,5 +1736,546 @@ enum LangRO {
         Pe 22 decembrie, pe la prânz, un elicopter alb se ridică de pe un acoperiș din București. Tu dormi pe scaun, cu căștile pe urechi.
         N-ai fost erou, și n-ai fost nici celălalt lucru, sau nu mai mult decât alții. Ai păstrat jumătate din pâine. Ai tușit, uneori.
         Seara, Ana sună la Centrală, de la maternitate. "Eu sunt", zice. "Mai zi o dată. Zi cum spui tu." La început nu poți. În spatele ei, cineva foarte mic se plânge conducerii.
+        @c_lift
+        Blocul A4. Cooperativa de reparații, vă rog. E vorba de lift.
+        S-a blocat liftul între patru și cinci.
+        E cineva în el?
+        Domnul Petrescu. De ieri.
+        Și ce zice?
+        Că-i mai cald decât la el în casă.
+        @c_statue
+        Primăria. Cooperativa de reparații.
+        Statuii din parc i-a căzut o mână.
+        Care?
+        Aia care arată spre viitor.
+        Vă fac una nouă până vineri. Încotro să arate?
+        ...Faceți-o băgată în buzunar.
+        @c_cake
+        Carpațiul, bucătăria. Brutăria.
+        Îmi trebuie un tort de două sute de persoane.
+        Din ce?
+        Din lumânări. Până le sting pe toate, nu mai vede nimeni că nu-i niciun tort.
+        @c_library
+        Liceul, biblioteca. Tipografia, vă rog.
+        Ne-ați trimis de patruzeci de ori aceeași carte.
+        E volumul treizeci și unu.
+        Elevii ar vrea ceva cu acțiune.
+        Încercați indicele. Acolo se întâmplă multe.
+        @c_twins
+        Maternitatea. Primăria, starea civilă.
+        Avem gemeni. Tatăl vrea să le zică Plan și Congres.
+        Doi băieți?
+        Două fete.
+        Să mai doarmă o noapte pe asta. Și mama să ascundă stiloul.
+        @c_umbrella
+        Azilul de bătrâni. Gara, obiecte pierdute.
+        Doamna Aurora și-a uitat umbrela în tren.
+        Când?
+        În 1944.
+        Cum arăta?
+        Neagră.
+        O clipă... Are mâner cu cap de rață?
+        @c_hen
+        Blocul B2, doamna Popa. Miliția, vă rog. E vorba de o găină care nu-i a mea.
+        Am o găină în balcon.
+        A cui e?
+        A nimănui. E în vizită.
+        Ouă?
+        Tovarășe sergent, musafirul e musafir. Nu-l întreb ce face.
+        @c_snow
+        Cinema Patria. Brutăria, vă rog.
+        Aveți niște făină? Îmi trebuie zăpadă pentru scenă.
+        Dacă aveam făină, domnule Tudor, făceam pâine.
+        Și acum ce faceți?
+        Zăpadă.
+        @c_score
+        Pompierii. Postul de miliție. E vorba de fotbal.
+        Duminică, la fel ca anul trecut?
+        Anul trecut ați pierdut.
+        Arbitrul era locotenentul vostru.
+        Tot el e.
+        Atunci scrie că am pierdut și venim doar la bere.
+        @c_exam
+        Căminul studențesc. Policlinica. Îmi trebuie o scutire.
+        Mâine am examen. Ce pot să fac până dimineață?
+        La ce ai examen?
+        La ateism științific.
+        Atunci Dumnezeu cu tine. Îți scriu bronșită.
+        @c_shoes
+        Alimentara numărul cinci. Garnizoana, intendența.
+        Tovarășe, în legătură cu cele șase sute de cizme stângi.
+        Da?
+        Un camion tocmai a descărcat aici șase sute de drepte.
+        Nu mișcați. Nu spuneți nimănui. Vin acum.
+        @c_mushroom
+        Familia Ionescu. Policlinica, și repede.
+        Bărbatu-meu a mâncat o ciupercă.
+        Din pădure?
+        De pe perete. Din baie.
+        Și cum se simte?
+        Întreabă dacă mai e una.
+        @c_census
+        Primăria, recensământul. Blocul B2, telefonul de pe hol.
+        Câte persoane locuiesc la apartamentul unsprezece?
+        Oficial?
+        Oficial.
+        Trei.
+        Și la ora mesei?
+        Niciuna. Nu există oră a mesei.
+        @c_talks
+        Blocul A4. Atelierul de reparații. E vorba de radioul meu.
+        Noaptea vorbește singur.
+        Și ce spune?
+        Că el e un geniu. L-am scos din priză și tot spune. A intrat boșorogul în fire.
+        Ăla-i radioul vecinului, nene.
+        Asta zic și eu. E la toată lumea.
+        @c_slice
+        Cazanele. Brutăria, vă rog. Sunt în pauză.
+        A mai rămas pâine pentru tura de noapte?
+        Am portrete. Au trimis patruzeci, pentru vitrină.
+        Și pâine?
+        Dacă s-ar putea tăia felii din el, tovarășe, tot orașul era gras până acum.
+        Pune-mi una deoparte. O pâine, zic.
+        @c_string
+        Telefon public, piața. Căminul studențesc. Băiatul meu stă la etajul doi.
+        A ajuns pachetul?
+        A ajuns, tată. Desfăcut, dar a ajuns.
+        Și cârnatul?
+        Mi-au lăsat sfoara. Hoții ăștia cu carnet de partid ar fura și mirosul, și după aia ar vrea și aplauze.
+        Fierbe sfoara. Am frecat-o cu usturoi.
+        @c_teeth
+        Azilul de bătrâni. Domnul Pană, acasă, vă rog.
+        Domnule Pană, bătrânii au făcut o chetă.
+        Cât s-a strâns?
+        Unsprezece dinți de aur. Pe ei vrem o masă ca lumea pentru treizeci de oameni. Ciorbă, și ceva ce a avut mamă.
+        ...Țineți-vă dinții, doamnă. Vă trimit o căruță. Și nu m-ați sunat.
+        @c_oranges
+        Gara. Carpațiul, ușa de la bucătărie.
+        Vagonul nouă are o gaură.
+        Și ce curge din el?
+        Portocale. De export. Până la miezul nopții pot să cadă două lăzi, pe un cartuș de Kent.
+        Să cadă încet.
+        @c_nobody
+        Cooperativa de reparații. Telefonul public din piață. O să zică că-l cheamă Nimeni.
+        Dumneata ești Nimeni?
+        Da' cine altcineva?
+        Patru tuburi de televizor color. Două mii toate, sau o cutie de viteze.
+        Ce fel de cutie de viteze?
+        Din aia cu viteze.
+        @c_pump
+        Cooperativa de reparații. Căminul studențesc, vă rog. Băiatul cu ochelari.
+        E gata pompa.
+        Ține aerul?
+        O oră. Dunărea se trece în patruzeci de minute, dacă nu te oprești la mijloc să te gândești.
+        De gândit m-am gândit deja.
+        @c_moon
+        Telefon public. O interurbană la Orșova, vă rog. Nevasta ecluzierului.
+        E de serviciu duminică bărbatul dumneavoastră?
+        Până la șase.
+        Soră-mea și ăla micu' o să fie în stuf la cinci. El trebuie doar să se uite la lună.
+        Lui i-a plăcut luna dintotdeauna.
+        @c_plate
+        Liceul, sala de desen. Cinema Patria.
+        Mai aveți ruloul ăla de afișe?
+        Ce lipiți?
+        Ceva ce nu pot semna. Cincizeci de foi, noaptea, pe fiecare ușă din strada Morii. Un singur desen: o farfurie goală.
+        Las loc de titlu?
+        N-are nevoie.
+        @c_mild
+        Farmacia de noapte. Ziarul, vă rog. Domnișoara Rusu.
+        Aveți o greșeală la starea vremii.
+        Unde?
+        Scrie "blândă".
+        Știu, dragă. Am scris-o cu două paltoane pe mine.
+        @c_sack
+        Brutăria. Părintele Iustin, vă rog.
+        Părinte, mi-a rămas un sac.
+        De făină?
+        De nuci coapte. Stă după cuptor de marți, și acum a început să cânte.
+        Înseamnă că-i mai bine. Adu-l pe înserat. Și învață-l să fredoneze.
+        @c_quinces
+        Familia Ionescu. Doamna Olaru, vă rog.
+        Tanti Veta, cât se fierb gutuile?
+        Care gutui, maică?
+        Gutui. Fructele. A găsit soacră-mea patru.
+        A! ...A, din ALEA. O oră, maică. Doamne ferește. O oră.
+        @c_chairs
+        Cazanele. Părintele Iustin.
+        Părinte, ați sfinți un scaun?
+        Ce fel de scaun?
+        Două sute. Joi dimineață le punem în fața Comitetului și ne așezăm pe ele.
+        Eu sfințesc oamenii. Scaunele se descurcă.
+        @c_dignity
+        Căminul. Liceul, cancelaria.
+        Domnule profesor, cum se scrie "demnitate"?
+        Pentru ce?
+        Pentru un cearșaf. Șase, cusute unul de altul. Vineri îl ducem pe strada Morii, tot căminul.
+        ...Începeți cât mai din stânga. E mai lung decât credeți.
+        @c_platform
+        Gara. Blocul A4, vă rog, nevasta mea. N-am voie la telefonul ăsta.
+        Doarme băiatul?
+        Doarme. Unde ești?
+        Pe peron. A venit gol trenul de Timișoara. Pe o parte n-are niciun geam, iar mecanicul stă pe scară și nu vorbește.
+        Vino acasă. Atât, vino acasă.
+        @c_loaves
+        Brutăria. Policlinica, vă rog.
+        Ni s-a dat ordin să coacem patru mii de pâini pentru garnizoană.
+        Pe când?
+        Pe mâine. Garnizoana are două sute de oameni.
+        ...Și atunci cine mai vine?
+        Asta voiam să vă întreb eu.
+        @c_hat
+        Azilul de bătrâni. O interurbană la Cluj, pentru doamna Aurora. O să strige. La Cluj strigă mereu.
+        Ilie? Vorbește mai tare, îmi țin degetul în urechea cealaltă!
+        Și aici e lumea în piață, bunico! Pentru Timișoara! Studenți, muncitori, toți!
+        Ai căciulă pe cap?
+        Bunico!
+        Dacă tot faci treaba asta, fă-o cu căciula pe cap.
+        @c_red
+        Primăria. Comitetul Județean.
+        Am rămas fără pânză roșie.
+        Luați din rezervă.
+        Rezerva a fost tăiată. La metru.
+        Ce să facă lumea cu atâta pânză roșie?
+        Lipsește și niște galben. Și niște albastru.
+        @c_bill
+        Carpațiul. Reședința Văcaru, vă rog.
+        Doamnă, nota dumneavoastră a ajuns la unsprezece mii de lei.
+        Trimiteți-o la Combinat.
+        Combinatul a trimis-o înapoi.
+        Atunci trimiteți-o la Județ.
+        Județul întreabă dacă puteți plăti în seara asta, doamnă. Cu bani gheață. Întreabă pe toată lumea.
+        @c_eternal
+        Ziarul. Liceul, vă rog. O chestiune de gramatică.
+        Cum e trecutul de la "veșnic"?
+        N-are.
+        O să trebuiască să aibă.
+        @c_frozen
+        Pompierii. Policlinica.
+        Ne-au dat ordin să umplem mașina și s-o îndreptăm spre piață.
+        Arde ceva în piață?
+        Eu nu văd nimic. Sunt oameni.
+        Și ce faceți?
+        Am raportat că a înghețat pompa. Stau lângă ea și o țin de mână.
+        @c_gate
+        Garnizoana, popota. Brutăria.
+        Puteți trimite de-acum pâinea la poarta din spate?
+        De ce?
+        Băieții din față n-au voie să vorbească cu nimeni. Se uită la fata voastră ca la o fereastră.
+        Atunci o trimit de două ori pe zi.
+        @c_bandages
+        Telefon public, piața. Farmacia de noapte.
+        Aveți bandaje?
+        Câte?
+        Toate. Pentru joi.
+        De unde știți că joi o să fiți răniți?
+        Nu știm. Suntem doar oameni gospodari.
+        @c_prague
+        Ziarul. O linie internațională, Praga, ziarul-frate. Autorizația K-204.
+        Tovarăși! Câteva rânduri despre realizările voastre de luna asta?
+        A demisionat guvernul.
+        ...Despre agricultură aveți ceva?
+        A demisionat și ea.
+        @c_collar
+        Doamna Văcaru. Internațional, Viena, blănarul. Autorizație? Am eu glas de femeie cu autorizație?
+        E gata gulerul meu?
+        Da, doamnă. Vi-l trimitem?
+        Doamne ferește, nu. Țineți-l acolo. Vin eu personal după el.
+        @c_wolf
+        Primăria, secția cultură. Carpațiul.
+        Ce faceți cu oasele?
+        Ciorbă.
+        Și după ciorbă?
+        Altă ciorbă. De ce?
+        A sunat grădina zoologică. Întreabă lupul.
+        @c_beard
+        Liceul. Blocul B2, domnul Costea, vă rog.
+        Domnule Costea, aveți barbă albă. Ne trebuie un Moș Gerilă la serbare.
+        Și ce am de făcut?
+        Împărțiți cadourile.
+        Ce cadouri?
+        De asta e bună barba. Copiii se uită la barbă.
+        @c_control
+        București, regulatorul de circulație. Gara Valea Rece.
+        Unde vă e trenul de 23:10?
+        A plecat la 23:10.
+        În ce zi?
+        Asta nu m-ați mai întrebat niciodată.
+        @c_yard
+        Blocul B2. Blocul A4, telefonul de pe hol.
+        La voi e căldură?
+        Zece minute, la șapte.
+        La noi vine la șase. Dacă am fugi toți peste curte, am avea fiecare câte douăzeci.
+        @d_sandu1
+        Blocul A4. Nu, nu mă legați cu nimeni. Sunt mama lui Sandu.
+        Are douăzeci și patru de ani. A spus un banc la telefon. Optsprezece luni, mi-au zis.
+        Cineva trebuie să-l fi auzit. Mă tot gândesc cine era pe firul ăla.
+        Lui îi plăcea de voi, cei de la Centrală. Zicea că aveți glasul obosit.
+        Asta e. Bună seara.
+        @d_sandu2
+        Sandu, din blocul A4. Văr-miu, la cămin. O să fiu cuminte.
+        Am unul nou.
+        Nu.
+        E cu un telefonist.
+        Sandule!
+        Aude un banc, și a doua zi tot nu l-a spus nimănui. Atât. Ăsta-i bancul.
+        @d_lili1
+        Blocul B2, etajul doi. Primăria, vă rog. Mă cheamă Lili. Știu ei.
+        Bărbatu-meu e la Canal. Cui îi dau cizmele lui?
+        A plecat fără cizme?
+        A plecat fără nimic. Era într-o cabină telefonică.
+        Lăsați-le la ghișeu. Scrieți-i numele înăuntru.
+        Mi l-am scris și pe-al meu. Să știe de unde vin.
+        @d_lili2
+        Telefon public, piața. Blocul B2, nevastă-mea. Sunt treaz. Puteți mirosi receptorul.
+        Lili, am o găină.
+        Ce fel de găină?
+        Întreagă. Cu cap.
+        ...Vino acasă. E deschis.
+        Vezi? Pentru găină e deschis.
+        @d_pana1
+        Familia Pană. Soția. Nu vreau niciun număr.
+        Au sigilat pivnița. Au numărat borcanele, și pe urmă au mâncat unul.
+        Nu cer nimic. La ora asta mă suna de la magazin. Am ridicat receptorul din obișnuință.
+        Pot să mai stau puțin pe fir? Nu trebuie să spuneți nimic. Nu spuneți niciodată.
+        @d_pana2
+        Pană, de la Alimentara. Blocul B2, holul. E pentru doamna dumitale, nu pentru dumneata.
+        Doamna Ana? Spuneți-i soțului că a venit un os. Are și ceva pe el.
+        Domnule Pană, vă aude. El ne-a făcut legătura.
+        Atunci bună seara și lui! Vedeți cât timp economisim?
+        @d_pharm
+        Telefon public, piața. Farmacia de noapte.
+        Domnișoară, picăturile mele de inimă. Ca de obicei.
+        Doamna care vă servea nu mai e aici.
+        Și când se întoarce?
+        E o listă cu personalul pe ușă. Nu mai e pe ea.
+        @d_ducks1
+        Interurban din Orșova. O femeie bătrână. Numărul 41, croitoreasa.
+        Mihaela? N-a lătrat câinele.
+        Sunt mama ei. Mihaela nu-i aici.
+        A plecat?
+        A ajuns până pe peron.
+        ...Atunci bag câinele în casă.
+        @d_ducks2
+        Mihaela Dinu, din strada Sălciei. Astă-seară niciun număr. Doar cu dumneavoastră.
+        Ați tușit, alaltăseară. Eu vorbeam despre rațe.
+        M-am tot gândit. Așa tușești numai pentru cineva.
+        Soția dumneavoastră are căptușeala ruptă la palton. A văzut-o toată scara. Spuneți-i să vină joi cu el. N-o costă nimic.
+        @d_ducks3
+        Internațional. Sună Viena, pentru numărul 41. Când sună ei nu trebuie autorizație, nu?
+        Doamna Dinu? Am să vă transmit că au ajuns pantalonii.
+        Amândoi cracii?
+        Amândoi. Se usucă pe calorifer. Aici e cald toată ziua. Se tot duc să pună mâna pe el.
+        @d_ducks4
+        Internațional, Trieste. Numărul 38, inginerul Stan. Domnișoara zice că n-are multe monede.
+        Radu? Eu sunt. Și aici e un râu.
+        A sunat telefonul în noaptea aia, și pe urmă s-a oprit. Am crezut că-i greșeală.
+        Eu eram.
+        ...Ți-e cald?
+        Am pantalonii tăi pe mine. Îmi sunt mari.
+        @d_prof1
+        Liceul. Ilie, îngrijitorul. Nu vreau niciun număr.
+        Servieta profesorului e tot aici. Aia maro, cu o singură cataramă.
+        Am deschis-o. Treizeci și una de compuneri, toate corectate. A pus zece la toată lumea.
+        Le împart eu luni. Voiam doar să știe cineva.
+        @d_prof2
+        Căminul studențesc. Azilul de bătrâni, vă rog.
+        Am auzit că domnul Aurel știe pe de rost poezia profesorului. Aia cu zăpada.
+        O știe pe jumătate.
+        Noi avem cealaltă jumătate. Ni-l dați la telefon?
+        ...O clipă. Vrea s-o spună în picioare.
+        @d_prof3
+        Harap. Nu, în seara asta nu vreau pe nimeni altcineva. Aș vrea să vă dedic ceva.
+        E o poezie foarte scurtă. Se numește "Tusea".
+        "În miez de noapte a răcit un străin, și de aceea mai sunt aici." Asta e toată.
+        Nu rimează. Sper să mă iertați. Nici dumneavoastră n-ați rimat.
+        @d_prof4
+        Cooperativa de reparații. Profesorul Harap.
+        E gata tortul dumneavoastră.
+        Mai cade "e"-ul?
+        L-am ridicat. Acum stă puțin deasupra celorlalte.
+        Lăsați-l acolo. A trecut prin multe.
+        @d_veta1
+        Cooperativa de reparații. Numărul 36, vă rog. Da, știu. Lăsați să sune.
+        Bună seara. Bucătăria doamnei Olaru?
+        Locuința e sigilată. Cine întreabă?
+        Nimeni. E vorba de sarmale.
+        Ce-i cu sarmalele?
+        Dacă tot le mâncați, lăsați-le să stea până joi.
+        @d_veta2
+        Părintele Iustin. Cooperativa de reparații, vă rog.
+        Cineva lasă borcane pe pragul doamnei Olaru. Goale, spălate.
+        Câte?
+        Nouăsprezece, până azi-dimineață.
+        Cine le aduce, părinte?
+        Cred că tocmai ce-a fost în ele.
+        @d_veta3
+        Veta, maică. În seara asta n-am niciun număr.
+        Ar trebui să faci ceva cu tusea aia. Am lăsat un borcan la nevastă-ta. E miere. Chiar e miere.
+        Nu-mi mulțumi. Cu urechea aia n-aud.
+        @d_nurse1
+        Maternitatea. Policlinica, personalul.
+        Ne lipsește o asistentă.
+        V-am trimis o înlocuitoare.
+        E de la ferma de păsări.
+        A fost un schimb de experiență.
+        În fiecare seară numără copiii și mă întreabă care ouă. Dați-ne-o înapoi pe Ilinca.
+        @d_nurse2
+        Policlinica. Sora Ilinca. Pe dumneavoastră vă caut, o secundă.
+        Soția dumneavoastră e cea cu paltonul urât? A așteptat azi patru ore aici și și-a cedat rândul de două ori.
+        Am trecut-o prima în registru. Cu cerneală. Dacă întreabă cineva, acolo a fost dintotdeauna.
+        @d_provo
+        Inspectoratul. Telefonul public din gară. Da, ăla defect.
+        Ne-a venit o notă despre tine.
+        Despre mine? Dar sunt de-al vostru!
+        Știu. Scrie că ai strigat "Moarte tiranului". E foarte bine scrisă.
+        Dumneavoastră mi-ați zis să strig!
+        Asta nu scrie în notă.
+        @d_boy1
+        Telefon public, piața. Blocul B2, vă rog. Nu știu numele. E apartamentul unde am spălat farfuria.
+        Doamna cu paltonul urât?
+        Cine e?
+        Am mâncat în picioare la dumneavoastră în bucătărie. Mi-am găsit pantofi de iarnă.
+        Ți-e cald?
+        Sunt la mijlocul unei cozi, doamnă. Mai cald ca aici nu-i nicăieri.
+        @d_boy2
+        Postul de miliție. Garnizoana, ofițerul de serviciu.
+        Băiatul ăla pe care vi l-am trimis. Și-a uitat centura aici.
+        N-o să-i trebuiască.
+        E în permisie?
+        ...Păstrați centura, tovarășe sergent.
+        @d_orange1
+        Alo? Ionuț sunt. Cu TINE vreau să vorbesc.
+        Am mâncat portocala. Mi-a luat două zile.
+        Am pus sâmburii în ghiveciul cu ceapa. Mama zice că n-o să iasă nimic.
+        Dacă iese ceva, jumătate e a ta. Ți-am scris numele pe partea aia.
+        Nu știu cum te cheamă. Am scris "Centrala".
+        @d_orange2
+        Azilul de bătrâni. Alimentara, vă rog.
+        Domnul Aurel ar vrea să știe cât costă o portocală.
+        Nu există.
+        Știe. I-a promis una unui copil, prin telefon. Anul ăsta el e Moș Gerilă.
+        ...Spuneți-i lui Moș Gerilă că am o lămâie. Am putea s-o vopsim.
+        @d_valve1
+        Cazanele. Primăria, starea civilă.
+        Am două nume pentru dumneavoastră. Moga Vasile. Lupu Ion.
+        Avansări sau decese?
+        Ziarul zice avansări.
+        Și dumneavoastră ce ziceți?
+        Eu i-am spălat. Scrieți cealaltă.
+        @d_valve2
+        Policlinica, secția arși. Cazanele, vă rog.
+        S-au trezit cei doi oameni ai dumneavoastră.
+        Slavă Domnului. Ce zic?
+        Unul întreabă dacă pierde plata pe tură.
+        Spuneți-i că l-am pontat eu la ieșire. La șase, ca pe toată lumea.
+        @d_iustin1
+        Azilul de bătrâni. Casa parohială. Da, știu. Dar domnul Aurel insistă.
+        Părinte?
+        Părintele e plecat. Aici e echipa de demolări.
+        Domnul Aurel ar vrea să se spovedească.
+        Doamnă, eu conduc un buldozer.
+        Zice că atunci începeți dumneavoastră. Vă ascultă.
+        @d_iustin2
+        Primăria. Părintele Iustin, vă rog.
+        Părinte, buldozeristul nu vrea să intre.
+        A spus de ce?
+        Zice că sunt patruzeci de babe înăuntru, și una e maică-sa.
+        I-a adus mănușile. Spuneți-i că sunt pe altar.
+        @d_stefan1
+        Cazanele. Nu vreau niciun număr. De sunat suna mereu Munteanu.
+        L-au luat de lângă ventil. I-a rugat să aștepte până îl închide. N-au așteptat.
+        Nimeni altcineva nu știe să-l închidă. Stăm în jurul lui de vineri.
+        Dacă știi cine le-a dat numele lui, spune-i că e la nouă bari.
+        @d_stefan2
+        Cazanele. Brutăria, vă rog.
+        Suntem patruzeci de oameni aici, așezați pe jos. Aveți ceva?
+        De ieri.
+        E bună și de ieri. Cât vă datorăm?
+        Rămâneți așezați.
+        @d_tudor
+        Liceul. Cinema Patria. Întreabă copiii de sâmbătă.
+        E film?
+        N-are cine să-l dea. Proiecționistul nu mai e.
+        Și dumneavoastră cine sunteți?
+        Eu fac curat printre scaune. Am găsit un bilet sub rândul patru, locul nouă. Scrie: "Cocoșul nu e un singur om."
+        ...Nu-l aruncați.
+        @d_rooster
+        Patria. Nu-mi trebuie linie. Sunteți singur acolo?
+        V-am pus deoparte două bilete. Rândul patru, locurile nouă și zece.
+        Nu scrie nicio dată pe ele. Filmul nu e încă gata.
+        Cică e bun. La sfârșit se ridică toată sala în picioare.
+        @d_lidia
+        Ziarul. Lidia Rusu. Da. M-am întors. Tipografia.
+        Vasile, am uitat unde rămăsesem.
+        La pagina întâi. Ești bine?
+        Două zile m-au întrebat ce culoare are cerneala. Am zis neagră. Am zis mai puțin neagră.
+        Ți-am găsit un scaun cu spătar.
+        @d_pen1
+        Dobre. Rămâi pe fir, colega. Colega! Sună altfel acum, nu-i așa?
+        Prima ta notă a fost foarte îngrijită. "Doamna Popa ține o găină." Am râs un minut întreg.
+        Data viitoare scrie-mi despre oameni. De găini știu deja.
+        @d_pen2
+        Blocul B2, doamna Popa. Blocul A4... Hm. Vorbesc repede.
+        Dragă, în legătură cu chestia aia de care vorbeam.
+        Care chestie?
+        CHESTIA. Nu pot, pe linia asta.
+        De ce nu? E doar telefonistul.
+        Tocmai.
+        @d_marcu1
+        Maternitatea. Acasă la doctorița Marcu, vă rog. Știu că nu e acolo.
+        E cineva în casă?
+        Vecina. Dau de mâncare la pisică.
+        Avem o naștere la noapte și n-are cine. Ținea un caiet, în sertarul din bucătărie.
+        Uite-l. Pe prima pagină scrie "Să nu-ți fie frică".
+        Citiți-mi-o pe a doua.
+        @d_marcu2
+        Inspectoratul. Miliția, vă rog. E vorba de un om de-al nostru.
+        Omul nostru de sub geamul doctoriței Marcu n-a mai raportat de ieri.
+        Nu mai e sub geam, tovarășe maior.
+        Dar unde e?
+        La etajul doi. I-a făcut un ceai. Zice că de acolo o vede mult mai bine.
+        @d_minister
+        București, Ministerul. Combinatul, directorul Văcaru. Aici e noul ministru.
+        Văcaru, ai vorbit cu predecesorul meu în noaptea viscolului?
+        Care predecesor?
+        Foarte bine. O s-ajungi departe.
+        Cât de departe, tovarășe ministru?
+        @d_radio
+        Blocul B2, domnul Costea. Cooperativa de reparații.
+        Am unsprezece oameni în jurul radioului.
+        Nu se aude destul de tare?
+        E prea mic. Puteți să-l faceți mai mare?
+        Puneți-l într-o oală. Goală. Una goală sigur aveți.
+        @d_egg
+        Doamna Popa, din blocul B2. În legătură cu oul ăla pe care nu l-ați văzut.
+        Găina nu mai ouă. De la frig. Am mutat-o în șifonier.
+        A venit soția dumneavoastră și i-a cântat. Nu zic că a ajutat.
+        Zic doar că aveți ceva pe preș.
+        @d_socks
+        Interurban din Cluj. Garnizoana, vă rog. Sunt mama soldatului Dumitru.
+        N-a mai scris.
+        Care soldat, doamnă?
+        Dumitru. Poartă patruzeci și trei. I-am împletit niște ciorapi.
+        Nu e nimeni cu numele ăsta aici.
+        Atunci dați-i cuiva cu picioarele reci. Sunt gata împletiți.
+        @d_sky
+        Garnizoana. Soldatul Dumitru. Mama, la Cluj. Mi-am dat pâinea pe convorbirea asta.
+        Mamă, le-am spus și celorlalți. De cer.
+        Și ce-au zis?
+        Nimic. Dar azi la trageri n-a nimerit nimeni nimic. Sergentul zice că așa soldați proști n-a mai văzut.
+        Sunt tare mândră de voi toți.
+        @d_florica
+        Blocul A4. Florica. Dumneavoastră mi-ați dat legătura cu sora mea.
+        N-aveați voie. Știu asta.
+        Trăiește. Stă sub masă cu vecinii. Au un radio și o jumătate de cozonac.
+        Voiam să aveți și dumneavoastră vestea asta.
+        @d_veal
+        Comitetul Județean. Carpațiul.
+        În legătură cu vițelul.
+        Care vițel?
+        Corect. Și în legătură cu ziua de naștere.
+        A cui zi de naștere?
+        Corect. Faceți cinste alimentației publice.
         """#
 }

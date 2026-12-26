@@ -222,6 +222,17 @@ enum LangES {
         Cuatro días después
         Continuar - %@% completado
         Finales: %@/%@
+        FINALES
+        Aún sin descubrir
+        Haz clic en cualquier sitio para volver.
+        Alguien te espera en casa, con frío. Olvídate de ella.
+        El Mayor no se enfada eternamente. Averigua qué hace a la cuarta.
+        Un buen bolígrafo, si es un regalo, se paga más tarde.
+        La última noche, pide algo para leer.
+        Pocos partes, muchos amigos. Y cierta orden que nunca llega.
+        Al amanecer, haz exactamente lo que te digan.
+        Detrás de tu silla hay una palanca. ¿Nunca te has preguntado para qué sirve?
+        No destaques. Ni para bien ni para mal. Solo aguanta.
         &dir
         Comité Comarcal|COMITÉ
         Ayuntamiento|AYUNTAM.
@@ -1725,5 +1736,546 @@ enum LangES {
         El 22 de diciembre, hacia mediodía, un helicóptero blanco despega de una azotea de Bucarest. Tú estás dormido en la silla, con los auriculares puestos.
         No fuiste un héroe, y tampoco fuiste lo otro, o no más que la mayoría. Guardaste medio pan. Tosiste, a veces.
         Esa noche Ana llama a la Centralita desde la maternidad. "Soy yo", dice. "Dilo otra vez. Di cómo lo dices." Al principio no puedes. Detrás de ella, alguien muy pequeño se queja a la dirección.
+        @c_lift
+        Bloque A4. La cooperativa de reparaciones, por favor. Es por el ascensor.
+        El ascensor se ha parado entre el cuarto y el quinto.
+        ¿Hay alguien dentro?
+        El señor Petrescu. Desde ayer.
+        ¿Y qué dice?
+        Que hace más calor que en su piso.
+        @c_statue
+        El ayuntamiento. La cooperativa de reparaciones.
+        A la estatua del parque se le ha caído una mano.
+        ¿Cuál?
+        La que señala el futuro.
+        Le hago una nueva para el viernes. ¿Hacia dónde tiene que señalar?
+        ...Hágala metida en un bolsillo.
+        @c_cake
+        El Carpați, la cocina. La panadería.
+        Necesito una tarta para doscientas personas.
+        ¿De qué?
+        De velas. Para cuando las hayan apagado todas, ya nadie verá que no hay tarta.
+        @c_library
+        El liceo, la biblioteca. La imprenta, por favor.
+        Nos han mandado cuarenta veces el mismo libro.
+        Es el tomo treinta y uno.
+        Los alumnos querrían algo con argumento.
+        Prueben con el índice. Ahí pasan muchas cosas.
+        @c_twins
+        La maternidad. El ayuntamiento, el registro civil.
+        Tenemos gemelas. El padre quiere llamarlas Plan y Congreso.
+        ¿No son nombres de chico?
+        Él dice que son nombres de futuro.
+        Que lo consulte con la almohada. Y que la madre esconda el bolígrafo.
+        @c_umbrella
+        El asilo de ancianos. La estación, objetos perdidos.
+        La señora Aurora se dejó un paraguas en un tren.
+        ¿Cuándo?
+        En 1944.
+        ¿Cómo era?
+        Negro.
+        Un momento... ¿Tiene el mango con una cabeza de pato?
+        @c_hen
+        Bloque B2, la señora Popa. La Milicia, por favor. Es por una gallina que no es mía.
+        Hay una gallina en mi balcón.
+        ¿De quién es?
+        De nadie. Está de visita.
+        ¿Pone huevos?
+        Sargento, una invitada es una invitada. Yo no le pregunto a qué se dedica.
+        @c_snow
+        El cine Patria. La panadería, por favor.
+        ¿Tienen harina? Necesito nieve para el escenario.
+        Si tuviera harina, señor Tudor, haría pan.
+        ¿Y ahora qué hace?
+        Nieve.
+        @c_score
+        Los bomberos. El puesto de Milicia. Es por el fútbol.
+        El domingo, ¿como el año pasado?
+        El año pasado perdisteis.
+        El árbitro era vuestro teniente.
+        Lo sigue siendo.
+        Pues apunta que hemos perdido y vamos solo a la cerveza.
+        @c_exam
+        La residencia de estudiantes. La policlínica. Necesito un justificante.
+        Mañana tengo un examen. ¿Qué puedo pillar de aquí a la mañana?
+        ¿De qué es?
+        De ateísmo científico.
+        Pues que Dios te ayude. Pongo bronquitis.
+        @c_shoes
+        Alimentara número cinco. La guarnición, intendencia.
+        Camarada, es por sus seiscientas botas del pie izquierdo.
+        ¿Sí?
+        Un camión acaba de descargar aquí seiscientas del derecho.
+        No se mueva. No se lo diga a nadie. Voy para allá.
+        @c_mushroom
+        La familia Ionescu. La policlínica, y deprisa.
+        Mi marido se ha comido una seta.
+        ¿Del bosque?
+        De la pared. Del baño.
+        ¿Y cómo se encuentra?
+        Pregunta si hay otra.
+        @c_census
+        El ayuntamiento, el censo. Bloque B2, el teléfono del portal.
+        ¿Cuántas personas viven en el piso once?
+        ¿Oficialmente?
+        Oficialmente.
+        Tres.
+        ¿Y a la hora de comer?
+        Nadie. No hay hora de comer.
+        @c_talks
+        Bloque A4. El taller de reparaciones. Es por mi radio.
+        Por las noches habla sola.
+        ¿Y qué dice?
+        Que él es un genio. La he desenchufado y sigue diciéndolo. El viejo chocho se ha metido en los cables.
+        Esa es la radio del vecino, abuelo.
+        Pues eso digo. Está en la de todos.
+        @c_slice
+        Las calderas. La panadería, por favor. Estoy en el descanso.
+        ¿Queda pan para el turno de noche?
+        Quedan retratos. Me han mandado cuarenta, para el escaparate.
+        ¿Y pan?
+        Si a ese se le pudiera cortar en rebanadas, camarada, el pueblo entero ya estaría gordo.
+        Guárdame una. Una barra, digo.
+        @c_string
+        Teléfono público, el mercado. La residencia de estudiantes. Mi hijo está en el segundo.
+        ¿Llegó el paquete?
+        Llegó, padre. Abierto, pero llegó.
+        ¿Y el chorizo?
+        Me dejaron la cuerda. Esos ladrones con carné del Partido robarían hasta el olor, y luego querrían que les aplaudieran.
+        Hierve la cuerda. La froté con ajo.
+        @c_teeth
+        El asilo de ancianos. El señor Pană, en su casa, por favor.
+        Señor Pană, los abuelos han hecho una colecta.
+        ¿Cuánto?
+        Once dientes de oro. A cambio queremos una comida de verdad para treinta personas. Sopa, y algo que haya tenido madre.
+        ...Quédense los dientes, señora. Mandaré un carro. Y usted no me ha llamado.
+        @c_oranges
+        La estación. El Carpați, la puerta de la cocina.
+        El vagón nueve tiene un agujero.
+        ¿Y qué sale?
+        Naranjas. De exportación. Antes de medianoche podrían caerse dos cajas, por un cartón de Kent.
+        Que caigan despacito.
+        @c_nobody
+        La cooperativa de reparaciones. El teléfono público del mercado. Dirá que se llama Nadie.
+        ¿Es usted Nadie?
+        ¿Quién si no?
+        Cuatro tubos de televisor en color. Dos mil por todos, o una caja de cambios.
+        ¿Qué tipo de caja?
+        De las que tienen marchas.
+        @c_pump
+        La cooperativa de reparaciones. La residencia de estudiantes, por favor. El chico de las gafas.
+        Ya está tu bomba.
+        ¿Aguanta el aire?
+        Una hora. El Danubio son cuarenta minutos, si no te paras en medio a pensar.
+        Pensar ya he pensado.
+        @c_moon
+        Teléfono público. Una interurbana con Orșova, por favor. La mujer del esclusero.
+        ¿Su marido está de servicio el domingo?
+        Hasta las seis.
+        Mi hermana y el pequeño estarán en los juncos a las cinco. Él solo tiene que mirar la luna.
+        La luna siempre le ha gustado.
+        @c_plate
+        El liceo, el aula de dibujo. El cine Patria.
+        ¿Todavía tiene aquel rodillo de los carteles?
+        ¿Qué van a pegar?
+        Nada que pueda firmar. Cincuenta hojas, de noche, en cada puerta de la calle del Molino. Un solo dibujo: un plato vacío.
+        ¿Dejo sitio para el título?
+        No le hace falta.
+        @c_mild
+        La farmacia nocturna. El periódico, por favor. La señorita Rusu.
+        Hay un error en el parte del tiempo.
+        ¿Dónde?
+        Pone "suave".
+        Lo sé, querida. Lo escribí con dos abrigos puestos.
+        @c_sack
+        La panadería. El padre Iustin, por favor.
+        Padre, me ha sobrado un saco.
+        ¿De harina?
+        De nueces maduras. Lleva desde el martes detrás del horno, y ahora le ha dado por cantar.
+        Entonces está mejor. Tráigalo al anochecer. Y enséñele a tararear.
+        @c_quinces
+        La familia Ionescu. La señora Olaru, por favor.
+        Tanti Veta, ¿cuánto se cuecen los membrillos?
+        ¿Qué membrillos, hija?
+        Membrillos. La fruta. Mi suegra ha encontrado cuatro.
+        ¡Ah! ...Ah, de ESOS. Una hora, hija. Virgen santa. Una hora.
+        @c_chairs
+        Las calderas. El padre Iustin.
+        Padre, ¿bendeciría usted una silla?
+        ¿Qué clase de silla?
+        Doscientas. El jueves por la mañana las ponemos delante del Comité y nos sentamos.
+        Yo bendigo a la gente. Las sillas ya se arreglarán.
+        @c_dignity
+        La residencia. El liceo, la sala de profesores.
+        Profesor, ¿cómo se escribe "dignidad"?
+        ¿Para qué es?
+        Para una sábana. Seis, cosidas. El viernes la llevamos por la calle del Molino, toda la residencia.
+        ...Empezad bien a la izquierda. Es más larga de lo que parece.
+        @c_platform
+        La estación. Bloque A4, por favor, mi mujer. No me dejan usar este teléfono.
+        ¿Duerme el niño?
+        Sí. ¿Dónde estás?
+        En el andén. El tren de Timișoara ha llegado vacío. Por un lado no le queda un cristal, y el maquinista está sentado en el estribo y no habla.
+        Ven a casa. Solo ven a casa.
+        @c_loaves
+        La panadería. La policlínica, por favor.
+        Nos han mandado hacer cuatro mil panes para la guarnición.
+        ¿Para cuándo?
+        Para mañana. La guarnición tiene doscientos hombres.
+        ...¿Y quién más viene?
+        Eso quería preguntarle yo.
+        @c_hat
+        El asilo de ancianos. Una interurbana con Cluj, para la señora Aurora. Va a gritar. Con Cluj siempre grita.
+        ¿Ilie? ¡Habla más alto, que tengo un dedo en la otra oreja!
+        ¡Aquí también están en la plaza, abuela! ¡Por Timișoara! ¡Estudiantes, obreros, todos!
+        ¿Llevas gorro?
+        ¡Abuela!
+        Si vas a hacer eso, hazlo con gorro.
+        @c_red
+        El ayuntamiento. El Comité Comarcal.
+        Nos hemos quedado sin tela roja.
+        Usad la de reserva.
+        La de reserva la han cortado. Por metros.
+        ¿Para qué quiere la gente tanta tela roja?
+        También falta amarilla. Y azul.
+        @c_bill
+        El Carpați. La casa Văcaru, por favor.
+        Señora, su cuenta asciende a once mil lei.
+        Mándela a la fábrica.
+        La fábrica la ha devuelto.
+        Pues mándela a la comarca.
+        La comarca pregunta si podría pagar esta noche, señora. En efectivo. Se lo preguntan a todo el mundo.
+        @c_eternal
+        El periódico. El liceo, por favor. Una duda de gramática.
+        ¿Cuál es el pasado de "eterno"?
+        No tiene.
+        Pues va a tener que tenerlo.
+        @c_frozen
+        Los bomberos. La policlínica.
+        Nos han ordenado llenar el camión y apuntarlo a la plaza.
+        ¿Hay fuego en la plaza?
+        Que yo vea, no. Hay gente.
+        ¿Y qué hacen ustedes?
+        He informado de que la bomba se ha helado. Estoy sentado a su lado, cogiéndole la mano.
+        @c_gate
+        La guarnición, la cocina. La panadería.
+        ¿Pueden traer el pan por la puerta de atrás a partir de ahora?
+        ¿Por qué?
+        Los chicos de delante no pueden hablar con nadie. Miran a su muchacha como quien mira una ventana.
+        Entonces la mandaré dos veces al día.
+        @c_bandages
+        Teléfono público, el mercado. La farmacia nocturna.
+        ¿Tienen vendas?
+        ¿Cuántas?
+        Todas. Para el jueves.
+        ¿Cómo saben que el jueves van a hacerse daño?
+        No lo sabemos. Somos gente previsora, nada más.
+        @c_prague
+        El periódico. Una línea internacional, Praga, el periódico hermano. Permiso K-204.
+        ¡Camaradas! ¿Unas líneas sobre vuestros logros de este mes?
+        Ha dimitido el gobierno.
+        ...¿Algo sobre agricultura?
+        También ha dimitido.
+        @c_collar
+        La señora Văcaru. Internacional, Viena, el peletero. ¿Un permiso? ¿Tengo yo voz de mujer con permiso?
+        ¿Está listo mi cuello?
+        Sí, señora. ¿Se lo enviamos?
+        Dios santo, no. Guárdenlo ahí. Iré a recogerlo en persona.
+        @c_wolf
+        El ayuntamiento, sección de cultura. El Carpați.
+        ¿Qué hacen con los huesos?
+        Sopa.
+        ¿Y después de la sopa?
+        Otra sopa. ¿Por qué?
+        Han llamado del zoo. Pregunta el lobo.
+        @c_beard
+        El liceo. Bloque B2, el señor Costea, por favor.
+        Señor Costea, tiene usted la barba blanca. Nos hace falta un Abuelo del Frío para la fiesta de la escuela.
+        ¿Y qué tendría que hacer?
+        Repartir los regalos.
+        ¿Qué regalos?
+        Para eso está la barba. Los niños miran la barba.
+        @c_control
+        Bucarest, control ferroviario. La estación de Valea Rece.
+        ¿Dónde está su tren de las 23:10?
+        Salió a las 23:10.
+        ¿De qué día?
+        Eso no me lo había preguntado nunca.
+        @c_yard
+        Bloque B2. Bloque A4, el teléfono del portal.
+        ¿Tenéis calefacción por ahí?
+        Diez minutos, a las siete.
+        Nosotros, a las seis. Si cruzáramos todos el patio corriendo, tendríamos veinte cada uno.
+        @d_sandu1
+        Bloque A4. No, no me ponga con nadie. Soy la madre de Sandu.
+        Tiene veinticuatro años. Contó un chiste por teléfono. Dieciocho meses, me dijeron.
+        Alguien tuvo que oírlo. No hago más que pensar quién estaba en aquella línea.
+        A él le caían bien ustedes, los de la Centralita. Decía que tenían la voz cansada.
+        En fin. Buenas noches.
+        @d_sandu2
+        Soy Sandu, del bloque A4. Mi primo, en la residencia. Me portaré bien.
+        Tengo uno nuevo.
+        No.
+        Es de un telefonista.
+        ¡Sandu!
+        Oye un chiste, y al día siguiente aún no se lo ha contado a nadie. Ya está. Ese es el chiste.
+        @d_lili1
+        Bloque B2, segundo piso. El ayuntamiento, por favor. Me llamo Lili. Ya saben.
+        Mi marido está en el Canal. ¿A quién le doy sus botas?
+        ¿Se fue sin botas?
+        Se fue sin nada. Estaba en una cabina de teléfono.
+        Déjelas en la ventanilla. Escriba su nombre por dentro.
+        También he puesto el mío. Para que sepa de dónde vienen.
+        @d_lili2
+        Teléfono público, el mercado. Bloque B2, mi mujer. Estoy sobrio. Puede oler el auricular.
+        Lili, tengo un pollo.
+        ¿Qué clase de pollo?
+        Entero. Con cabeza.
+        ...Ven a casa. Está abierto.
+        ¿Lo ves? Para el pollo está abierto.
+        @d_pana1
+        La casa Pană. Soy su mujer. No quiero ningún número.
+        Han precintado la bodega. Contaron los tarros, y luego se comieron uno.
+        No llamo para pedir nada. A esta hora me llamaba él desde la tienda. He descolgado por costumbre.
+        ¿Puedo quedarme un rato en la línea? No hace falta que diga nada. Nunca dice nada.
+        @d_pana2
+        Pană, de la Alimentara. Bloque B2, el portal. Es para su señora, no para usted.
+        ¿Señora Ana? Dígale a su marido que ha llegado un hueso. Con algo pegado.
+        Señor Pană, le está oyendo. Es él quien nos ha puesto.
+        ¡Pues buenas noches a él también! ¿Ve cuánto tiempo ahorramos?
+        @d_pharm
+        Teléfono público, el mercado. La farmacia nocturna.
+        Señorita, mis gotas para el corazón. Como siempre.
+        La señora que la atendía ya no está aquí.
+        ¿Cuándo vuelve?
+        En la puerta hay una lista del personal. Ya no sale.
+        @d_ducks1
+        Interurbana desde Orșova. Una mujer mayor. El 41, la modista.
+        ¿Mihaela? El perro no ha ladrado.
+        Soy su madre. Mihaela no está.
+        ¿Se ha ido?
+        Llegó hasta el andén.
+        ...Entonces meto al perro en casa.
+        @d_ducks2
+        Mihaela Dinu, de la calle de los Sauces. Esta noche, ningún número. Solo usted.
+        La otra noche tosió. Yo hablaba de patos.
+        Lo he pensado mucho. Así solo se tose por alguien.
+        El abrigo de su mujer tiene el forro roto. Lo ha visto toda la escalera. Que me lo traiga el jueves. No le costará nada.
+        @d_ducks3
+        Internacional. Llama Viena, para el 41. Para una llamada de fuera no hace falta permiso, ¿verdad?
+        ¿Señora Dinu? Me piden que le diga que han llegado los pantalones.
+        ¿Las dos perneras?
+        Las dos. Se están secando en el radiador. Aquí hace calor todo el día. No paran de ir a tocarlo.
+        @d_ducks4
+        Internacional, Trieste. El 38, el ingeniero Stan. La señorita dice que no tiene muchas monedas.
+        ¿Radu? Soy yo. Aquí también hay un río.
+        Aquella noche sonó el teléfono y luego paró. Pensé que se habían equivocado.
+        Era yo.
+        ...¿Estás calentita?
+        Llevo tus pantalones. Me quedan grandes.
+        @d_prof1
+        El liceo. Soy Ilie, el conserje. No quiero ningún número.
+        La cartera del profesor sigue aquí. La marrón, de una sola hebilla.
+        La abrí. Treinta y una redacciones, todas corregidas. Les puso un diez a todos.
+        El lunes las reparto. Solo quería que lo supiera alguien.
+        @d_prof2
+        La residencia de estudiantes. El asilo de ancianos, por favor.
+        Nos han dicho que el señor Aurel se sabe de memoria el poema del profesor. El de la nieve.
+        Se sabe la mitad.
+        Nosotros tenemos la otra mitad. ¿Nos lo pone?
+        ...Un momento. Quiere ponerse de pie.
+        @d_prof3
+        Harap. No, esta noche nadie más. Quisiera dedicarle algo.
+        Es un poema muy corto. Se llama "La tos".
+        "En mitad de la noche se resfrió un desconocido, y por eso sigo aquí." Eso es todo.
+        No rima. Espero que me perdone. Usted tampoco rimaba.
+        @d_prof4
+        La cooperativa de reparaciones. El profesor Harap.
+        Ya está su tarta.
+        ¿Se sigue cayendo la "e"?
+        La he subido. Ahora queda un poco por encima de las demás.
+        Déjela ahí. Ha pasado lo suyo.
+        @d_veta1
+        La cooperativa de reparaciones. El 36, por favor. Sí, ya lo sé. Déjelo sonar.
+        Buenas noches. ¿Es la cocina de la señora Olaru?
+        La vivienda está precintada. ¿Quién habla?
+        Nadie. Es por los rollitos de col.
+        ¿Qué pasa con los rollitos de col?
+        Si se los van a comer, déjenlos reposar hasta el jueves.
+        @d_veta2
+        El padre Iustin. La cooperativa de reparaciones, por favor.
+        Alguien va dejando tarros en la puerta de la señora Olaru. Vacíos, lavados.
+        ¿Cuántos?
+        Diecinueve, hasta esta mañana.
+        ¿Y quién los trae, padre?
+        Creo que lo que había dentro.
+        @d_veta3
+        Soy Veta, hijo. Esta noche no tengo ningún número para ti.
+        Deberías mirarte esa tos. Le he dejado un tarro a tu mujer. Es miel. Es miel de verdad.
+        No me des las gracias. De ese oído no oigo.
+        @d_nurse1
+        La maternidad. La policlínica, personal.
+        Nos falta una enfermera.
+        Les mandamos una sustituta.
+        Es de la granja avícola.
+        Fue un intercambio.
+        Todas las noches cuenta a los bebés y me pregunta cuáles ponen. Devolvednos a Ilinca.
+        @d_nurse2
+        La policlínica. Soy la enfermera Ilinca. Lo busco a usted, es un segundo.
+        ¿Su mujer es la del abrigo feo? Hoy ha esperado aquí cuatro horas y ha cedido el turno dos veces.
+        La he puesto la primera del registro. Con tinta. Si alguien pregunta, siempre ha estado ahí.
+        @d_provo
+        La Inspección. El teléfono público de la estación. Sí, el que está averiado.
+        Nos ha llegado un parte sobre ti.
+        ¿Sobre mí? ¡Si soy de los vuestros!
+        Lo sé. Dice que gritaste "Muerte al tirano". Está muy bien escrito.
+        ¡Usted me dijo que lo gritara!
+        Eso no lo pone en el parte.
+        @d_boy1
+        Teléfono público, el mercado. Bloque B2, por favor. No sé el nombre. Es el piso donde fregué el plato.
+        ¿Es la señora del abrigo feo?
+        ¿Quién es?
+        Comí de pie en su cocina. Ya he encontrado zapatos de invierno.
+        ¿Tienes frío?
+        Estoy en medio de una cola, señora. No hay sitio más caliente.
+        @d_boy2
+        El puesto de Milicia. La guarnición, el oficial de guardia.
+        Aquel chico que os mandamos. Se dejó aquí el cinturón.
+        No le va a hacer falta.
+        ¿Está de permiso?
+        ...Quédese el cinturón, sargento.
+        @d_orange1
+        ¿Hola? Soy Ionuț. Quiero hablar CONTIGO.
+        Me he comido la naranja. He tardado dos días.
+        Las pepitas las he puesto en la maceta de la cebolla. Mamá dice que no va a salir nada.
+        Si sale algo, la mitad es tuya. He escrito tu nombre en ese lado.
+        No sé cómo te llamas. He puesto "Centralita".
+        @d_orange2
+        El asilo de ancianos. La Alimentara, por favor.
+        El señor Aurel quiere saber cuánto cuesta una naranja.
+        No hay.
+        Ya lo sabe. Le prometió una a un niño, por teléfono. Este año el Abuelo del Frío es él.
+        ...Dígale al Abuelo del Frío que tengo un limón. Podríamos pintarlo.
+        @d_valve1
+        Las calderas. El ayuntamiento, el registro civil.
+        Tengo dos nombres para ustedes. Moga, Vasile. Lupu, Ion.
+        ¿Ascensos o defunciones?
+        El periódico dice ascensos.
+        ¿Y usted qué dice?
+        Yo los lavé. Ponga lo otro.
+        @d_valve2
+        La policlínica, quemados. Las calderas, por favor.
+        Sus dos hombres se han despertado.
+        Gracias a Dios. ¿Qué dicen?
+        Uno pregunta si le van a descontar el turno.
+        Dígale que le fiché yo la salida. A las seis, como a todos.
+        @d_iustin1
+        El asilo de ancianos. La casa parroquial. Sí, ya lo sé. Pero el señor Aurel insiste.
+        ¿Padre?
+        El cura no está. Somos la cuadrilla de derribo.
+        El señor Aurel quisiera confesarse.
+        Señora, yo llevo una excavadora.
+        Dice que entonces empiece usted. Le escucha.
+        @d_iustin2
+        El ayuntamiento. El padre Iustin, por favor.
+        Padre, el de la excavadora se niega a entrar.
+        ¿Ha dicho por qué?
+        Dice que ahí dentro hay cuarenta viejas, y que una es su madre.
+        Le ha traído los guantes. Dígale que están en el altar.
+        @d_stefan1
+        Las calderas. No quiero ningún número. El que llamaba siempre era Munteanu.
+        Se lo llevaron de al lado de la válvula. Les pidió que esperaran a que la cerrara. No esperaron.
+        Nadie más sabe cerrarla. Llevamos desde el viernes de pie alrededor.
+        Si sabes quién les dio su nombre, dile que está a nueve bares.
+        @d_stefan2
+        Las calderas. La panadería, por favor.
+        Somos cuarenta hombres, sentados en el suelo. ¿Tenéis algo?
+        Lo de ayer.
+        Lo de ayer está bien. ¿Qué os debemos?
+        Seguid sentados.
+        @d_tudor
+        El liceo. El cine Patria. Los niños preguntan por el sábado.
+        ¿Hay película?
+        No hay quien la ponga. El proyeccionista ya no está.
+        ¿Y usted quién es?
+        Yo limpio las butacas. He encontrado una entrada debajo de la fila cuatro, asiento nueve. Pone: "El Gallo no es un solo hombre."
+        ...No la tire.
+        @d_rooster
+        El Patria. No necesito línea. ¿Está usted solo?
+        Le he guardado dos entradas. Fila cuatro, asientos nueve y diez.
+        No llevan fecha. La película aún no está terminada.
+        Dicen que es buena. Al final se levanta toda la sala.
+        @d_lidia
+        El periódico. Soy Lidia Rusu. Sí. He vuelto. La imprenta.
+        Vasile, se me ha olvidado por dónde íbamos.
+        Por la primera página. ¿Estás bien?
+        Dos días preguntándome de qué color es la tinta. Dije negra. Dije menos negra.
+        Te he buscado una silla con respaldo.
+        @d_pen1
+        Dobre. No cuelgues, colega. ¡Colega! Ahora suena distinto, ¿verdad?
+        Tu primer informe era muy pulcro. "La señora Popa tiene una gallina." Me reí un minuto entero.
+        La próxima vez escríbeme sobre personas. Lo de las gallinas ya lo sé.
+        @d_pen2
+        Bloque B2, la señora Popa. Bloque A4... Hum. Seré breve.
+        Querida, sobre aquello que hablábamos.
+        ¿Qué era?
+        AQUELLO. No puedo, por esta línea.
+        ¿Por qué no? Solo está el telefonista.
+        Por eso mismo.
+        @d_marcu1
+        La maternidad. La casa de la doctora Marcu, por favor. Ya sé que no está.
+        ¿Hay alguien en casa?
+        La vecina. Le doy de comer al gato.
+        Esta noche tenemos un parto y no hay quien lo atienda. Ella llevaba un cuaderno, en el cajón de la cocina.
+        Aquí está. En la primera página pone "No tengas miedo".
+        Léame la segunda.
+        @d_marcu2
+        La Inspección. La Milicia, por favor. Es por un hombre nuestro.
+        Nuestro hombre de debajo de la ventana de la doctora Marcu no informa desde ayer.
+        Ya no está debajo de la ventana, camarada Mayor.
+        ¿Dónde está, entonces?
+        En el segundo piso. Le ha hecho un té. Dice que desde allí la ve mucho mejor.
+        @d_minister
+        Bucarest, el Ministerio. La fábrica, el director Văcaru. Soy el nuevo ministro.
+        Văcaru, ¿habló usted con mi antecesor la noche de la tormenta?
+        ¿Qué antecesor?
+        Muy bien. Usted llegará lejos.
+        ¿Cómo de lejos, camarada ministro?
+        @d_radio
+        Bloque B2, el señor Costea. La cooperativa de reparaciones.
+        Tengo a once personas alrededor de la radio.
+        ¿No suena lo bastante fuerte?
+        Es muy pequeña. ¿Me la pueden hacer más grande?
+        Métala en una olla. Vacía. Alguna vacía tendrá.
+        @d_egg
+        La señora Popa, del bloque B2. Es por aquel huevo que usted no vio.
+        La gallina ya no pone. Es el frío. La he metido en el armario.
+        Vino su mujer y le cantó. No digo que haya servido de algo.
+        Solo digo que tienen algo en el felpudo.
+        @d_socks
+        Interurbana desde Cluj. La guarnición, por favor. Soy la madre del soldado Dumitru.
+        No me escribe.
+        ¿El soldado qué, señora?
+        Dumitru. Calza un cuarenta y tres. Le he hecho unos calcetines.
+        Aquí no hay nadie con ese nombre.
+        Pues déselos a alguien que tenga los pies fríos. Ya están hechos.
+        @d_sky
+        La guarnición. El soldado Dumitru. Mi madre, en Cluj. He cambiado mi pan por esta llamada.
+        Mamá, se lo he contado a los demás. Lo del cielo.
+        ¿Y qué han dicho?
+        Nada. Pero hoy en las prácticas de tiro nadie ha acertado a nada. El sargento dice que nunca ha visto soldados tan malos.
+        Qué orgullosa estoy de todos vosotros.
+        @d_florica
+        Bloque A4. Soy Florica. Usted me puso con mi hermana.
+        No le estaba permitido. Lo sé.
+        Está viva. Está debajo de una mesa con los vecinos. Tienen una radio y medio bizcocho.
+        Quería que usted también lo tuviera.
+        @d_veal
+        El Comité Comarcal. El Carpați.
+        Es por la ternera.
+        ¿Qué ternera?
+        Correcto. Y por el cumpleaños.
+        ¿El cumpleaños de quién?
+        Correcto. Es usted un orgullo para la hostelería.
         """#
 }

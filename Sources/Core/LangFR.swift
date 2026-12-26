@@ -222,6 +222,17 @@ enum LangFR {
         Quatre jours plus tard
         Continuer - %@ % terminé
         Fins : %@/%@
+        FINS
+        Pas encore trouvée
+        Clique n'importe où pour revenir.
+        Quelqu'un t'attend à la maison, dans le froid. Oublie-la.
+        Le Major ne se fâche pas indéfiniment. Vois ce qu'il fait la quatrième fois.
+        Un bon stylo, reçu en cadeau, se paie plus tard.
+        La dernière nuit, demande quelque chose à lire.
+        Peu de fiches, beaucoup d'amis. Et un certain ordre qui n'arrive jamais.
+        À l'aube, fais exactement ce qu'on te dit.
+        Il y a un levier derrière ta chaise. Tu ne t'es jamais demandé à quoi il sert ?
+        Ne te fais pas remarquer. Ni en bien, ni en mal. Tiens bon, c'est tout.
         &dir
         Comité du comté|COMITÉ
         Mairie|MAIRIE
@@ -1725,5 +1736,546 @@ enum LangFR {
         Le 22 décembre, vers midi, un hélicoptère blanc décolle d'un toit de Bucarest. Tu dors sur la chaise, le casque sur les oreilles.
         Tu n'as pas été un héros, et tu n'as pas été l'autre chose, ou pas plus que la plupart. Tu as gardé la moitié du pain. Tu as toussé, parfois.
         Ce soir-là, Ana appelle le Central depuis la maternité. "C'est moi", dit-elle. "Redis-le. Dis-le comme tu le dis." Au début, tu n'y arrives pas. Derrière elle, quelqu'un de tout petit se plaint à la direction.
+        @c_lift
+        Bloc A4. La coopérative de réparation, s'il vous plaît. C'est pour l'ascenseur.
+        L'ascenseur est coincé entre le quatrième et le cinquième.
+        Il y a quelqu'un dedans ?
+        Monsieur Petrescu. Depuis hier.
+        Et qu'est-ce qu'il dit ?
+        Qu'il y fait plus chaud que chez lui.
+        @c_statue
+        La mairie. La coopérative de réparation.
+        La statue du parc a perdu une main.
+        Laquelle ?
+        Celle qui montre l'avenir.
+        Je peux vous en faire une neuve pour vendredi. Elle doit montrer quoi ?
+        ...Faites-la dans une poche.
+        @c_cake
+        Le Carpați, la cuisine. La boulangerie.
+        Il me faut un gâteau pour deux cents personnes.
+        Avec quoi ?
+        Avec des bougies. Le temps qu'ils les soufflent toutes, plus personne ne verra qu'il n'y a pas de gâteau.
+        @c_library
+        Le lycée, la bibliothèque. L'imprimerie, s'il vous plaît.
+        Vous nous avez envoyé quarante fois le même livre.
+        C'est le tome trente et un.
+        Les élèves aimeraient quelque chose avec une intrigue.
+        Essayez l'index. Il s'y passe beaucoup de choses.
+        @c_twins
+        La maternité. La mairie, l'état civil.
+        On a des jumeaux. Le père veut les appeler Plan et Congrès.
+        Deux garçons ?
+        Deux filles.
+        Dites-lui que la nuit porte conseil. Et à la mère de cacher le stylo.
+        @c_umbrella
+        La maison de retraite. La gare, les objets trouvés.
+        Madame Aurora a oublié un parapluie dans un train.
+        Quand ?
+        En 1944.
+        Il était comment ?
+        Noir.
+        Un instant... Avec une tête de canard au manche ?
+        @c_hen
+        Bloc B2, madame Popa. La Milice, s'il vous plaît. C'est pour une poule qui n'est pas à moi.
+        Il y a une poule sur mon balcon.
+        À qui est-elle ?
+        À personne. Elle est en visite.
+        Elle pond ?
+        Sergent, une invitée est une invitée. Je ne lui demande pas ce qu'elle fait.
+        @c_snow
+        Le cinéma Patria. La boulangerie, s'il vous plaît.
+        Vous avez de la farine ? Il me faut de la neige pour la scène.
+        Si j'avais de la farine, monsieur Tudor, je ferais du pain.
+        Et là, vous faites quoi ?
+        De la neige.
+        @c_score
+        Les pompiers. Le poste de Milice. C'est pour le football.
+        Dimanche, comme l'an dernier ?
+        L'an dernier, vous avez perdu.
+        L'arbitre était votre lieutenant.
+        Il l'est toujours.
+        Alors écris qu'on a perdu, et on viendra juste pour la bière.
+        @c_exam
+        Le foyer étudiant. La polyclinique. Il me faut un certificat.
+        J'ai un examen demain. Qu'est-ce que je peux attraper d'ici le matin ?
+        En quoi, l'examen ?
+        Athéisme scientifique.
+        Alors que Dieu vous aide. Je mets bronchite.
+        @c_shoes
+        Alimentara numéro cinq. La garnison, l'intendance.
+        Camarade, à propos de vos six cents bottes gauches.
+        Oui ?
+        Un camion vient de décharger ici six cents bottes droites.
+        Ne bougez pas. N'en parlez à personne. J'arrive.
+        @c_mushroom
+        Chez les Ionescu. La polyclinique, et vite.
+        Mon mari a mangé un champignon.
+        De la forêt ?
+        Du mur. Dans la salle de bains.
+        Et comment se sent-il ?
+        Il demande s'il y en a un autre.
+        @c_census
+        La mairie, le recensement. Bloc B2, le téléphone du couloir.
+        Combien de personnes vivent à l'appartement onze ?
+        Officiellement ?
+        Officiellement.
+        Trois.
+        Et à l'heure des repas ?
+        Personne. Il n'y a pas d'heure des repas.
+        @c_talks
+        Bloc A4. L'atelier de réparation. C'est ma radio.
+        Elle parle toute seule, la nuit.
+        Et que dit-elle ?
+        Qu'il est un génie. J'ai débranché la prise, et elle continue. Le vieux gâteux s'est mis dans les fils.
+        C'est la radio du voisin, mon brave.
+        C'est bien ce que je dis. Il est chez tout le monde.
+        @c_slice
+        La chaufferie. La boulangerie, s'il vous plaît. Je suis en pause.
+        Il vous reste du pain pour l'équipe de nuit ?
+        Il me reste des portraits. On m'en a envoyé quarante, pour la vitrine.
+        Et du pain ?
+        Si on pouvait le couper en tranches, camarade, toute la ville serait grasse à l'heure qu'il est.
+        Gardez-m'en un. Un pain, je veux dire.
+        @c_string
+        Cabine publique, le marché. Le foyer étudiant. Mon fils est au deuxième.
+        Le colis est arrivé ?
+        Il est arrivé, papa. Ouvert, mais arrivé.
+        Et le saucisson ?
+        Ils m'ont laissé la ficelle. Ces voleurs à carte du Parti prendraient jusqu'à l'odeur, et il faudrait encore les applaudir.
+        Fais bouillir la ficelle. Je l'ai frottée à l'ail.
+        @c_teeth
+        La maison de retraite. Monsieur Pană, à son domicile, s'il vous plaît.
+        Monsieur Pană, nos pensionnaires se sont cotisés.
+        Combien ?
+        Onze dents en or. Pour ça, on veut un vrai repas pour trente. Une soupe, et quelque chose qui a eu une mère.
+        ...Gardez les dents, madame. J'enverrai une charrette. Et vous ne m'avez pas appelé.
+        @c_oranges
+        La gare. Le Carpați, la porte de la cuisine.
+        Le wagon neuf a un trou.
+        Et qu'est-ce qui en sort ?
+        Des oranges. Pour l'exportation. Deux caisses pourraient tomber avant minuit, contre une cartouche de Kent.
+        Qu'elles tombent doucement.
+        @c_nobody
+        La coopérative de réparation. La cabine du marché. Il dira qu'il s'appelle Personne.
+        Vous êtes Personne ?
+        Qui d'autre ?
+        Quatre tubes de téléviseur couleur. Deux mille le tout, ou une boîte de vitesses.
+        Quel genre de boîte ?
+        Le genre avec des vitesses.
+        @c_pump
+        La coopérative de réparation. Le foyer étudiant, s'il vous plaît. Le garçon à lunettes.
+        Votre pompe est prête.
+        Elle tient l'air ?
+        Une heure. Le Danube, c'est quarante minutes, si on ne s'arrête pas au milieu pour réfléchir.
+        Réfléchir, c'est déjà fait.
+        @c_moon
+        Cabine publique. L'interurbain, Orșova, s'il vous plaît. La femme de l'éclusier.
+        Votre mari est de service dimanche ?
+        Jusqu'à six heures.
+        Ma sœur et le petit seront dans les roseaux à cinq heures. Il n'a qu'à regarder la lune.
+        Il a toujours aimé la lune.
+        @c_plate
+        Le lycée, la salle de dessin. Le cinéma Patria.
+        Vous avez encore le rouleau pour les affiches ?
+        Vous collez quoi ?
+        Rien que je puisse signer. Cinquante feuilles, la nuit, sur chaque porte de la rue du Moulin. Un seul dessin : une assiette vide.
+        Je laisse la place pour un titre ?
+        Ça n'en a pas besoin.
+        @c_mild
+        La pharmacie de nuit. Le journal, s'il vous plaît. Mademoiselle Rusu.
+        Il y a une erreur dans votre météo.
+        Où ça ?
+        Il est écrit "doux".
+        Je sais, ma chère. Je l'ai écrit avec deux manteaux sur le dos.
+        @c_sack
+        La boulangerie. Le père Iustin, s'il vous plaît.
+        Mon père, il me reste un sac.
+        De farine ?
+        De noix mûres. Il est derrière le four depuis mardi, et voilà qu'il chante.
+        C'est qu'il va mieux. Amenez-le au crépuscule. Et apprenez-lui à fredonner.
+        @c_quinces
+        Chez les Ionescu. Madame Olaru, s'il vous plaît.
+        Tanti Veta, combien de temps ça cuit, les coings ?
+        Quels coings, ma petite ?
+        Des coings. Les fruits. Ma belle-mère en a trouvé quatre.
+        Ah ! ...Ah, CEUX-LÀ. Une heure, ma petite. Mon Dieu. Une heure.
+        @c_chairs
+        La chaufferie. Le père Iustin.
+        Mon père, vous béniriez une chaise ?
+        Quel genre de chaise ?
+        Deux cents chaises. Jeudi matin, on les pose devant le Comité et on s'assied.
+        Je bénirai les gens. Les chaises se débrouilleront.
+        @c_dignity
+        Le foyer. Le lycée, la salle des professeurs.
+        Monsieur, comment s'écrit "dignité" ?
+        C'est pour quoi ?
+        Pour un drap. Six draps, cousus ensemble. On le porte rue du Moulin vendredi, tout le foyer.
+        ...Commencez bien à gauche. C'est plus long qu'on ne croit.
+        @c_platform
+        La gare. Bloc A4, s'il vous plaît, ma femme. Je n'ai pas le droit d'utiliser ce téléphone.
+        Le petit dort ?
+        Oui. Où es-tu ?
+        Sur le quai. Le train de Timișoara est arrivé vide. D'un côté, il n'a plus une vitre, et le mécanicien est assis sur le marchepied et ne parle pas.
+        Rentre. Rentre, c'est tout.
+        @c_loaves
+        La boulangerie. La polyclinique, s'il vous plaît.
+        On nous a dit de cuire quatre mille pains pour la garnison.
+        Pour quand ?
+        Pour demain. La garnison a deux cents hommes.
+        ...Alors qui d'autre arrive ?
+        C'est ce que je voulais vous demander.
+        @c_hat
+        La maison de retraite. L'interurbain, Cluj, pour madame Aurora. Elle va crier. Avec Cluj, elle crie toujours.
+        Ilie ? Parle plus fort, j'ai un doigt dans l'autre oreille !
+        Ici aussi, ils sont sur la place, grand-mère ! À cause de Timișoara ! Les étudiants, les ouvriers, tout le monde !
+        Tu as mis un bonnet ?
+        Grand-mère !
+        Si tu dois le faire, fais-le avec un bonnet.
+        @c_red
+        La mairie. Le Comité du comté.
+        On n'a plus de tissu rouge.
+        Prenez la réserve.
+        La réserve a été découpée. Au mètre.
+        Qu'est-ce que les gens peuvent faire de tout ce rouge ?
+        Il manque aussi du jaune. Et du bleu.
+        @c_bill
+        Le Carpați. La résidence Văcaru, s'il vous plaît.
+        Madame, votre note s'élève à onze mille lei.
+        Envoyez-la au combinat.
+        Le combinat l'a renvoyée.
+        Alors envoyez-la au comté.
+        Le comté demande si vous pourriez payer ce soir, madame. En liquide. Il le demande à tout le monde.
+        @c_eternal
+        Le journal. Le lycée, s'il vous plaît. Une question de grammaire.
+        Quel est le passé d'"éternel" ?
+        Il n'y en a pas.
+        Il va falloir qu'il y en ait un.
+        @c_frozen
+        Les pompiers. La polyclinique.
+        On nous a ordonné de remplir le camion et de le braquer sur la place.
+        Il y a le feu sur la place ?
+        Pas que je voie. Il y a des gens.
+        Et vous faites quoi ?
+        J'ai signalé que la pompe est gelée. Je suis assis à côté, je lui tiens la main.
+        @c_gate
+        La garnison, la cuisine. La boulangerie.
+        Vous pourriez livrer le pain à la porte de derrière, désormais ?
+        Pourquoi ?
+        Les gars de devant n'ont le droit de parler à personne. Ils regardent votre petite comme on regarde une fenêtre.
+        Alors je l'enverrai deux fois par jour.
+        @c_bandages
+        Cabine publique, le marché. La pharmacie de nuit.
+        Vous avez des bandages ?
+        Combien ?
+        Tous. Pour jeudi.
+        Comment savez-vous que vous serez blessés jeudi ?
+        On ne sait pas. On est prévoyants, c'est tout.
+        @c_prague
+        Le journal. Une ligne internationale, Prague, le journal frère. Permis K-204.
+        Camarades ! Quelques lignes sur vos réussites du mois ?
+        Le gouvernement a démissionné.
+        ...Quelque chose sur l'agriculture ?
+        Elle a démissionné aussi.
+        @c_collar
+        Madame Văcaru. L'international, Vienne, le fourreur. Un permis ? J'ai la voix d'une femme à permis, moi ?
+        Mon col est prêt ?
+        Oui, madame. On vous l'envoie ?
+        Grand Dieu, non. Gardez-le. Je viendrai le chercher en personne.
+        @c_wolf
+        La mairie, le service culturel. Le Carpați.
+        Vous faites quoi de vos os ?
+        De la soupe.
+        Et après la soupe ?
+        Une autre soupe. Pourquoi ?
+        Le zoo a appelé. C'est le loup qui demande.
+        @c_beard
+        Le lycée. Bloc B2, monsieur Costea, s'il vous plaît.
+        Monsieur Costea, vous avez une barbe blanche. Il nous faut un Père Gel pour la fête de l'école.
+        Qu'est-ce que j'aurais à faire ?
+        Distribuer les cadeaux.
+        Quels cadeaux ?
+        C'est à ça que sert la barbe. Ils regarderont la barbe.
+        @c_control
+        Bucarest, la régulation des trains. La gare de Valea Rece.
+        Où est votre 23 h 10 ?
+        Il est parti à 23 h 10.
+        Quel jour ?
+        Ça, vous ne me l'aviez jamais demandé.
+        @c_yard
+        Bloc B2. Bloc A4, le téléphone du couloir.
+        Vous avez du chauffage, chez vous ?
+        Dix minutes, à sept heures.
+        Nous, c'est à six heures. Si tout le monde traversait la cour en courant, on en aurait vingt chacun.
+        @d_sandu1
+        Bloc A4. Non, ne me passez personne. Je suis la mère de Sandu.
+        Il a vingt-quatre ans. Il a raconté une blague au téléphone. Dix-huit mois, ils ont dit.
+        Quelqu'un a bien dû l'entendre. Je me demande sans cesse qui était sur cette ligne.
+        Il vous aimait bien, au Central. Il disait que vous aviez la voix fatiguée.
+        Enfin. Bonsoir.
+        @d_sandu2
+        C'est Sandu, bloc A4. Mon cousin, au foyer. Je serai sage.
+        J'en ai une nouvelle.
+        Non.
+        C'est un opérateur du téléphone.
+        Sandu !
+        Il entend une blague, et le lendemain, il ne l'a toujours répétée à personne. C'est tout. C'est ça, la blague.
+        @d_lili1
+        Bloc B2, deuxième étage. La mairie, s'il vous plaît. Je m'appelle Lili. Ils savent.
+        Mon mari est au Canal. À qui je donne ses bottes ?
+        Il est parti sans bottes ?
+        Il est parti sans rien. Il était dans une cabine téléphonique.
+        Laissez-les au guichet. Écrivez son nom à l'intérieur.
+        J'ai mis le mien aussi. Pour qu'il sache d'où elles viennent.
+        @d_lili2
+        Cabine publique, le marché. Bloc B2, ma femme. Je suis à jeun. Vous pouvez sentir le combiné.
+        Lili, j'ai un poulet.
+        Quel genre de poulet ?
+        Un entier. Avec une tête.
+        ...Rentre. C'est ouvert.
+        Tu vois ? Pour le poulet, c'est ouvert.
+        @d_pana1
+        Chez Pană. C'est sa femme. Je ne veux pas de numéro.
+        Ils ont mis les scellés à la cave. Ils ont compté les bocaux, et puis ils en ont mangé un.
+        Je ne demande rien. C'était l'heure où il m'appelait, du magasin. J'ai décroché par habitude.
+        Je peux rester un peu en ligne ? Vous n'avez pas besoin de parler. Vous ne parlez jamais.
+        @d_pana2
+        Pană, de l'Alimentara. Bloc B2, le couloir. C'est pour votre dame, pas pour vous.
+        Madame Ana ? Dites à votre mari qu'il est arrivé un os. Avec quelque chose dessus.
+        Monsieur Pană, il vous entend. C'est lui qui nous a passé la ligne.
+        Alors bonsoir à lui aussi ! Vous voyez le temps qu'on gagne ?
+        @d_pharm
+        Cabine publique, le marché. La pharmacie de nuit.
+        Mademoiselle, mes gouttes pour le cœur. Comme toujours.
+        La dame qui vous servait n'est plus là.
+        Elle revient quand ?
+        La liste du personnel est sur la porte. Elle n'y est plus.
+        @d_ducks1
+        Interurbain d'Orșova. Une vieille femme. Le 41, la couturière.
+        Mihaela ? Le chien n'a pas aboyé.
+        Je suis sa mère. Mihaela n'est pas là.
+        Elle est partie ?
+        Elle est allée jusqu'au quai.
+        ...Alors je fais rentrer le chien.
+        @d_ducks2
+        Mihaela Dinu, rue des Saules. Pas de numéro ce soir. Juste vous.
+        Vous avez toussé, l'autre nuit. Je parlais de canards.
+        J'y ai beaucoup pensé. On ne tousse comme ça que pour quelqu'un.
+        Le manteau de votre femme a la doublure déchirée. Toute la cage d'escalier l'a vu. Dites-lui de l'apporter jeudi. Ça ne lui coûtera rien.
+        @d_ducks3
+        L'international. Ici Vienne, pour le 41. Pour un appel entrant, il ne faut pas de permis, si ?
+        Madame Dinu ? Je dois vous dire que le pantalon est arrivé.
+        Les deux jambes ?
+        Les deux. Il sèche sur le radiateur. Ici, il fait chaud toute la journée. Ils n'arrêtent pas d'aller le toucher.
+        @d_ducks4
+        L'international, Trieste. Le 38, l'ingénieur Stan. La demoiselle dit qu'elle n'a pas beaucoup de pièces.
+        Radu ? C'est moi. Ici aussi, il y a un fleuve.
+        Le téléphone a sonné, cette nuit-là, et puis plus rien. J'ai cru à une erreur.
+        C'était moi.
+        ...Tu as chaud ?
+        Je porte ton pantalon. Il est trop grand.
+        @d_prof1
+        Le lycée. C'est Ilie, le concierge. Je ne veux pas de numéro.
+        La sacoche du professeur est toujours là. La marron, à une boucle.
+        Je l'ai ouverte. Trente et une rédactions, toutes corrigées. Il a mis dix sur dix à tout le monde.
+        Je les rendrai lundi. Je voulais juste que quelqu'un le sache.
+        @d_prof2
+        Le foyer étudiant. La maison de retraite, s'il vous plaît.
+        On nous dit que monsieur Aurel connaît par cœur le poème du professeur. Celui sur la neige.
+        Il en connaît la moitié.
+        Nous, on a l'autre moitié. Vous nous le passez ?
+        ...Un instant. Il veut se lever pour le dire.
+        @d_prof3
+        Harap. Non, personne d'autre ce soir. Je voudrais vous dédier quelque chose.
+        C'est un très court poème. Il s'appelle "La Toux".
+        "Au milieu de la nuit, un inconnu a pris froid, et c'est pourquoi je suis encore là." C'est tout.
+        Ça ne rime pas. J'espère que vous me pardonnerez. Vous non plus, vous ne rimiez pas.
+        @d_prof4
+        La coopérative de réparation. Le professeur Harap.
+        Votre gâteau est prêt.
+        Le "e" tombe toujours ?
+        Je l'ai relevé. Maintenant, il est un peu au-dessus des autres.
+        Laissez-le là. Il en a vu de dures.
+        @d_veta1
+        La coopérative de réparation. Le 36, s'il vous plaît. Oui, je sais. Laissez sonner.
+        Bonsoir. C'est la cuisine de madame Olaru ?
+        Ce logement est sous scellés. Qui parle ?
+        Personne. C'est pour les choux farcis.
+        Quoi, les choux farcis ?
+        Si vous comptez les manger, laissez-les reposer jusqu'à jeudi.
+        @d_veta2
+        Père Iustin. La coopérative de réparation, je vous prie.
+        Quelqu'un dépose des pots devant la porte de madame Olaru. Vides, et lavés.
+        Combien ?
+        Dix-neuf, ce matin.
+        Qui les apporte, mon père ?
+        Je crois que c'est ce qu'il y avait dedans.
+        @d_veta3
+        C'est Veta, mon petit. Ce soir, je n'ai pas de numéro pour toi.
+        Tu devrais soigner cette toux. J'ai laissé un pot à ta femme. C'est du miel. C'est vraiment du miel.
+        Ne me remercie pas. Je suis sourde de cette oreille.
+        @d_nurse1
+        La maternité. La polyclinique, le personnel.
+        Il nous manque une infirmière.
+        On vous a envoyé une remplaçante.
+        Elle vient de la ferme avicole.
+        C'était un échange.
+        Tous les soirs, elle compte les bébés et me demande lesquels pondent. Rendez-nous Ilinca.
+        @d_nurse2
+        La polyclinique. C'est Ilinca, l'infirmière. C'est vous que je veux, une seconde.
+        Votre femme, c'est celle au manteau affreux ? Elle a attendu quatre heures ici aujourd'hui, et elle a cédé son tour deux fois.
+        Je l'ai mise en tête du registre. À l'encre. Si on demande, elle y a toujours été.
+        @d_provo
+        L'Inspection. La cabine de la gare. Oui, celle qui est en panne.
+        On a reçu une fiche sur toi.
+        Sur moi ? Mais je suis des vôtres !
+        Je sais. Elle dit que tu as crié "Mort au tyran". C'est très bien écrit.
+        C'est vous qui m'avez dit de le crier !
+        Ça, ce n'est pas sur la fiche.
+        @d_boy1
+        Cabine publique, le marché. Bloc B2, s'il vous plaît. Je ne sais pas le nom. C'est l'appartement où j'ai lavé l'assiette.
+        C'est la dame au manteau affreux ?
+        Qui est-ce ?
+        J'ai mangé debout dans votre cuisine. J'ai trouvé des chaussures d'hiver.
+        Tu as chaud ?
+        Je suis au milieu d'une queue, madame. Il n'y a pas d'endroit plus chaud.
+        @d_boy2
+        Le poste de Milice. La garnison, l'officier de service.
+        Le garçon qu'on vous a envoyé. Il a laissé son ceinturon ici.
+        Il n'en aura pas besoin.
+        Il est en permission ?
+        ...Gardez le ceinturon, sergent.
+        @d_orange1
+        Allô ? C'est Ionuț. C'est à TOI que je veux parler.
+        J'ai mangé l'orange. Ça m'a pris deux jours.
+        J'ai mis les pépins dans le pot de l'oignon. Maman dit que rien ne poussera.
+        Si quelque chose pousse, la moitié est à toi. J'ai écrit ton nom de ce côté.
+        Je ne connais pas ton nom. J'ai mis "Central".
+        @d_orange2
+        La maison de retraite. L'Alimentara, s'il vous plaît.
+        Monsieur Aurel voudrait savoir combien coûte une orange.
+        Il n'y en a pas.
+        Il le sait. Il en a promis une à un enfant, au téléphone. Cette année, c'est lui, le Père Gel.
+        ...Dites au Père Gel que j'ai un citron. On pourrait le peindre.
+        @d_valve1
+        La chaufferie. La mairie, l'état civil.
+        J'ai deux noms pour vous. Moga, Vasile. Lupu, Ion.
+        Promotions ou décès ?
+        Le journal dit promotions.
+        Et vous, vous dites quoi ?
+        C'est moi qui les ai lavés. Mettez l'autre.
+        @d_valve2
+        La polyclinique, les grands brûlés. La chaufferie, s'il vous plaît.
+        Vos deux hommes sont réveillés.
+        Dieu soit loué. Qu'est-ce qu'ils disent ?
+        L'un d'eux demande si on lui retiendra sa nuit.
+        Dites-lui que j'ai pointé sa sortie moi-même. À six heures, comme tout le monde.
+        @d_iustin1
+        La maison de retraite. Le presbytère. Oui, je sais. Mais monsieur Aurel insiste.
+        Mon père ?
+        Le prêtre n'est pas là. Ici, c'est l'équipe de démolition.
+        Monsieur Aurel voudrait se confesser.
+        Ma petite dame, je conduis un bulldozer.
+        Il dit que dans ce cas, c'est à vous de commencer. Il écoute.
+        @d_iustin2
+        La mairie. Le père Iustin, s'il vous plaît.
+        Mon père, le conducteur du bulldozer refuse d'avancer.
+        Il a dit pourquoi ?
+        Il dit qu'il y a quarante vieilles femmes là-dedans, et que l'une d'elles est sa mère.
+        Elle lui a apporté ses gants. Dites-lui qu'ils sont sur l'autel.
+        @d_stefan1
+        La chaufferie. Je ne veux pas de numéro. D'habitude, c'était Munteanu qui appelait.
+        Ils l'ont pris devant la vanne. Il leur a demandé d'attendre qu'il l'ait fermée. Ils n'ont pas attendu.
+        Personne d'autre ne sait la fermer. On est debout autour depuis vendredi.
+        Si tu sais qui leur a donné son nom, dis-lui qu'elle est à neuf bars.
+        @d_stefan2
+        La chaufferie. La boulangerie, s'il vous plaît.
+        On est quarante ici, assis par terre. Vous avez quelque chose ?
+        Du pain d'hier.
+        D'hier, c'est bien. On vous doit combien ?
+        Restez assis.
+        @d_tudor
+        Le lycée. Le cinéma Patria. Les enfants demandent pour samedi.
+        Il y a un film ?
+        Il n'y a personne pour le passer. Le projectionniste n'est plus là.
+        Et vous êtes ?
+        Je nettoie les sièges. J'ai trouvé un billet sous le rang quatre, place neuf. Il dit : "Le Coq n'est pas un seul homme."
+        ...Ne le jetez pas.
+        @d_rooster
+        Le Patria. Je n'ai pas besoin de ligne. Vous êtes seul ?
+        Je vous ai mis deux billets de côté. Rang quatre, places neuf et dix.
+        Il n'y a pas de date dessus. Le film n'est pas encore fini.
+        Il paraît qu'il est bon. À la fin, toute la salle se lève.
+        @d_lidia
+        Le journal. C'est Lidia Rusu. Oui. Je suis revenue. L'imprimerie.
+        Vasile, j'ai oublié où on en était.
+        Page une. Tu vas bien ?
+        Pendant deux jours, ils m'ont demandé de quelle couleur est l'encre. J'ai dit noire. J'ai dit moins noire.
+        Je t'ai trouvé une chaise avec un dossier.
+        @d_pen1
+        Dobre. Reste en ligne, collègue. Collègue ! Ça sonne autrement, maintenant, non ?
+        Ton premier rapport était très soigné. "Madame Popa a une poule." J'ai ri une minute entière.
+        La prochaine fois, écris-moi sur les gens. Les poules, je suis déjà au courant.
+        @d_pen2
+        Bloc B2, madame Popa. Bloc A4... Hum. Je ferai vite.
+        Ma chère, à propos de la chose dont on parlait.
+        Quelle chose ?
+        La CHOSE. Je ne peux pas, sur cette ligne.
+        Pourquoi ? Il n'y a que l'opérateur.
+        Justement.
+        @d_marcu1
+        La maternité. Le domicile du docteur Marcu, s'il vous plaît. Je sais qu'elle n'y est pas.
+        Il y a quelqu'un ?
+        Sa voisine. Je nourris le chat.
+        On a une naissance cette nuit, et personne pour la faire. Elle tenait un cahier, dans le tiroir de la cuisine.
+        Le voilà. À la première page, il y a écrit "N'aie pas peur".
+        Lisez-moi la deuxième.
+        @d_marcu2
+        L'Inspection. La Milice, s'il vous plaît. C'est pour un homme à nous.
+        Notre homme sous la fenêtre du docteur Marcu n'a plus fait de rapport depuis hier.
+        Il n'est plus sous la fenêtre, camarade Major.
+        Où est-il, alors ?
+        Au deuxième étage. Elle lui a fait du thé. Il dit que de là, il la voit beaucoup mieux.
+        @d_minister
+        Bucarest, le ministère. Le combinat, le directeur Văcaru. Ici le nouveau ministre.
+        Văcaru, avez-vous parlé à mon prédécesseur la nuit de la tempête ?
+        Quel prédécesseur ?
+        Très bien. Vous irez loin.
+        Loin comment, camarade ministre ?
+        @d_radio
+        Bloc B2, monsieur Costea. La coopérative de réparation.
+        J'ai onze personnes autour de ma radio.
+        Elle n'est pas assez forte ?
+        Elle est trop petite. Vous pouvez l'agrandir ?
+        Posez-la dans une casserole. Une vide. Vous devez bien en avoir une.
+        @d_egg
+        Madame Popa, du bloc B2. C'est à propos de l'œuf que vous n'avez jamais vu.
+        La poule ne pond plus. C'est le froid. Je l'ai mise dans l'armoire.
+        Votre femme est venue lui chanter quelque chose. Je ne dis pas que ça a aidé.
+        Je dis juste qu'il y a quelque chose sur votre paillasson.
+        @d_socks
+        Interurbain de Cluj. La garnison, s'il vous plaît. Je suis la mère du soldat Dumitru.
+        Il n'écrit plus.
+        Le soldat qui, madame ?
+        Dumitru. Il chausse du quarante-trois. Je lui ai tricoté des chaussettes.
+        Il n'y a personne de ce nom ici.
+        Alors donnez-les à quelqu'un qui a froid aux pieds. Elles sont déjà tricotées.
+        @d_sky
+        La garnison. Soldat Dumitru. Ma mère, à Cluj. J'ai échangé mon pain contre cet appel.
+        Maman, je l'ai dit aux autres. Pour le ciel.
+        Et qu'est-ce qu'ils ont dit ?
+        Rien. Mais aujourd'hui, au tir, personne n'a rien touché. Le sergent n'a jamais vu d'aussi mauvais soldats.
+        Je suis si fière de vous tous.
+        @d_florica
+        Bloc A4. C'est Florica. Vous m'avez passé ma sœur.
+        Vous n'aviez pas le droit. Je le sais.
+        Elle est vivante. Elle est sous une table avec les voisins. Ils ont une radio, et la moitié d'un gâteau.
+        Je voulais que vous l'ayez, vous aussi.
+        @d_veal
+        Le Comité du comté. Le Carpați.
+        C'est à propos du veau.
+        Quel veau ?
+        Exact. Et à propos de l'anniversaire.
+        L'anniversaire de qui ?
+        Exact. Vous faites honneur à la restauration.
         """#
 }

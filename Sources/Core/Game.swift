@@ -44,6 +44,7 @@ class Scene {
 struct Settings: Codable {
     var lang = Lang.system, sound = true, scanlines = true
     var endings: [String]? = nil  // ids of the endings reached so far; missing in files from older versions
+    var heard: [String]? = nil  // ambient calls heard in any game, so that the next one starts with others
     static func file(_ save: URL?) -> URL? {
         save?.deletingLastPathComponent().appendingPathComponent("settings.json")
     }
@@ -65,8 +66,8 @@ struct Settings: Codable {
 public final class Game {
     /// Shown on the title screen. For a new release, change it here and in
     /// Support/Info.plist, then push the tag "v" + version.
-    public static let version = "1.4"
-    public static let build = "8"
+    public static let version = "1.6"
+    public static let build = "10"
     public static let W = 640, H = 360
     public let canvas = Canvas(W, H)
     public var cues: [Cue] = []
@@ -74,7 +75,8 @@ public final class Game {
     public var scanlines = true, sound = true, quit = false
     public var mx = 320, my = 180
     public var fast = false  // Space held: conversations run faster
-    public private(set) var endings: [String] = []
+    public internal(set) var endings: [String] = []
+    public private(set) var heard: Set<String> = []
     let saveURL: URL?
     var scene: Scene!
     var paused = false
@@ -87,6 +89,7 @@ public final class Game {
         scanlines = s.scanlines
         sound = s.sound
         endings = s.endings ?? []
+        heard = Set(s.heard ?? [])
         if lang != Loc.lang || Content.home.isEmpty { Loc.set(lang ?? s.lang) }
         scene = Title(self)
         cues.append(.music(.title))
@@ -102,10 +105,14 @@ public final class Game {
 
     // MARK: flow
     func saveSettings() {
-        Settings(lang: Loc.lang, sound: sound, scanlines: scanlines, endings: endings).store(
-            saveURL)
+        Settings(
+            lang: Loc.lang, sound: sound, scanlines: scanlines, endings: endings,
+            heard: heard.sorted()
+        ).store(saveURL)
     }
     func save() {
+        heard.formUnion(state.usedAmbient)
+        saveSettings()
         guard let u = saveURL, let d = try? JSONEncoder().encode(state) else { return }
         try? FileManager.default.createDirectory(
             at: u.deletingLastPathComponent(), withIntermediateDirectories: true)
@@ -176,10 +183,9 @@ public final class Game {
     }
     func finish(_ id: String) {
         clearSave()
-        if !endings.contains(id) {
-            endings.append(id)
-            saveSettings()
-        }
+        if !endings.contains(id) { endings.append(id) }
+        heard.formUnion(state.usedAmbient)
+        saveSettings()
         let e = Content.endings.first { $0.id == id }!
         state.flags.insert(id)
         go { Ending(self, e) }
@@ -271,6 +277,10 @@ public final class Game {
     public func key(_ k: String) {
         if next != nil { return }
         if k == "esc" {
+            if scene is EndingsPage {
+                scene.key(k)
+                return
+            }
             if !(scene is Title) {
                 paused.toggle()
                 sfx(.click)
@@ -313,11 +323,13 @@ final class Title: Scene {
         c.text("v" + Game.version, 12, 12, .body, P.snow)
         let all = Content.endings
         let seen = all.filter { g.endings.contains($0.id) }.count
-        c.textR(L("Endings: %@/%@", seen, all.count), 628, 12, .body, P.creamHi)
+        let e = Title.endingsButton
+        c.bevel(e.x, e.y, e.w, e.h, e.hit(g.mx, g.my) ? P.woodHi : P.wood, P.woodHi, P.wood3)
+        c.textC(L("Endings: %@/%@", seen, all.count), e.x + e.w / 2, e.y + 6, .body, P.creamHi)
         for i in 0..<all.count {
-            let x = 620 - (all.count - 1 - i) * 10
-            c.rect(x, 26, 8, 4, P.ink)
-            c.rect(x + 1, 27, 6, 2, i < seen ? P.brassHi : P.greyLo)
+            let x = e.x + e.w / 2 - all.count * 5 + 1 + i * 10
+            c.rect(x, e.y + 20, 8, 4, P.ink)
+            c.rect(x + 1, e.y + 21, 6, 2, i < seen ? P.brassHi : P.grey)
         }
         for b in buttons { b.draw(c, g) }
         for (l, b) in langs {
@@ -327,7 +339,14 @@ final class Title: Scene {
                 ink: P.creamHi)
         }
     }
+    /// Opens the page with the endings found so far and hints for the others.
+    static let endingsButton = Button(x: 508, y: 8, w: 122, h: 29, label: "")
     override func down(_ x: Int, _ y: Int) {
+        if Title.endingsButton.hit(x, y) {
+            g.sfx(.paper)
+            g.go { EndingsPage(self.g) }
+            return
+        }
         for (l, k) in langs where k.hit(x, y) && l != Loc.lang {
             Loc.set(l)
             g.saveSettings()
@@ -345,6 +364,48 @@ final class Title: Scene {
             g.quit = true
         }
     }
+}
+
+// MARK: - Endings found, and hints for the rest
+final class EndingsPage: Scene {
+    override var music: Track { .title }
+    /// One for each ending, in the order of Content.endings.
+    static let hints = [
+        "Somebody's waiting for you at home, in the cold. Forget about her.",
+        "The Major doesn't stay annoyed for ever. Find out what he does the fourth time.",
+        "A good pen, given as a present, gets paid for later.",
+        "On the last night, ask for something to read.",
+        "Few slips, many friends. And a certain order never arrives.",
+        "At first light, do exactly as you're told.",
+        "There's a lever behind your chair. Have you never wondered what it's for?",
+        "Don't stand out. Not for good, not for bad. Just hold on.",
+    ]
+    override func draw(_ c: Canvas) {
+        Art.draw(c, "title", t)
+        c.mul(0, 0, 640, 360, 70)
+        c.rect(75, 11, 496, 340, P.black)
+        c.bevel(72, 8, 496, 340, P.paper, P.creamHi, P.paper3)
+        c.textC(L("ENDINGS"), 320, 18, .head, P.redLo)
+        c.rect(92, 38, 456, 1, P.paper3)
+        for (i, e) in Content.endings.enumerated() {
+            let y = 45 + i * 36
+            let found = g.endings.contains(e.id)
+            c.rect(92, y + 3, 10, 10, P.ink)
+            c.rect(93, y + 4, 8, 8, found ? P.brassHi : P.paper3)
+            if found {
+                c.text(e.title, 112, y, .head, P.ink)
+            } else {
+                c.text(L("Not found yet"), 112, y, .body, P.redLo)
+                c.para(L(EndingsPage.hints[i]), 112, y + 12, 440, .body, P.ink)
+            }
+        }
+        c.textC(L("Click anywhere to go back."), 320, 334, .tiny, P.ink)
+    }
+    override func down(_ x: Int, _ y: Int) {
+        g.sfx(.paper)
+        g.go { Title(self.g) }
+    }
+    override func key(_ k: String) { down(0, 0) }
 }
 
 // MARK: - The days between two shifts

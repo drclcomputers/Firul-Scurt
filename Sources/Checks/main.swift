@@ -151,6 +151,33 @@ tally = tally && !g3.endings.isEmpty && g4.endings == g3.endings && !g4.sound
 print("endings: \(g4.endings) \(tally ? "ok" : "BROKEN")")
 if !tally { failed = true }
 try? FileManager.default.removeItem(at: folder)
+// a second game should start with calls that weren't in the first
+var echoes: [String: Int] = [:]
+for style in Bot.Style.allCases {
+    let g = Game(saveURL: nil, lang: .en)
+    var before: Set<String> = []
+    var repeats: [String] = []
+    for game in 1...3 {
+        g.newGame(seed: UInt64(game) * 104_729)
+        let b = Bot(g, style)
+        while b.step(1.0 / 30) {
+            g.update(1.0 / 30)
+            g.cues.removeAll()
+        }
+        let small = g.state.usedAmbient
+        for id in small where id.hasPrefix("d_") { echoes[id, default: 0] += 1 }
+        repeats.append("\(small.intersection(before).count) of \(small.count)")
+        before.formUnion(small)
+    }
+    print(
+        "small talk heard before, games 1 to 3, \(style.rawValue): \(repeats.joined(separator: ", "))"
+    )
+}
+print("consequence calls that came up: \(echoes.count)")
+if echoes.count < 20 { failed = true }
+if let d = ProcessInfo.processInfo.environment["FIRUL_ECHOES"] {
+    print(d, echoes.sorted { $0.key < $1.key })
+}
 // speed and sound
 var t0 = Date()
 for _ in 0..<600 {

@@ -53,7 +53,7 @@ Pick one on the title screen, even halfway through a game.
 
 ![The same scene in Romanian, Russian, French and German](docs/languages.png)
 
-178 hand-written calls, recurring characters who remember what you did, and eight endings.
+265 hand-written calls. Dozens of them only come because of something you did on an earlier night, and a new game starts with the ones you haven't heard. There are eight endings, with a hint for each on the title screen.
 
 ## Install
 

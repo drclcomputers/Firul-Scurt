@@ -69,7 +69,7 @@ enum Events {
         Snow up to the ground-floor windows. A stranger's asleep on the stairs between the second floor and the third, in summer shoes. He's eighteen at most, and he has an army belt on.
         * Bring him in. One night | trust:3 sus:8 ana:-2 +deserter | He eats standing up. In the morning he's gone, and he's washed the plate.
         * Leave him a blanket | trust:1 | In the morning the blanket's folded on your doormat.
-        * Call the militia post | fav:1 lei:40 trust:-3 | They take him down gently. That's the worst part, how gently.
+        * Call the militia post | fav:1 lei:40 trust:-3 +boy_sold | They take him down gently. That's the worst part, how gently.
         #h11 night=11 art=dark
         All the block's asleep, and there's a strip of light under every door. The man in Munich has stopped reading. He's playing a recording. It's a crowd, and then it isn't a crowd.
         Ana has the small bag on her knees.

@@ -45,6 +45,9 @@ final class Shift: Scene {
     override var music: Track { .shift }
     static let permits = ["K-204", "K-219", "K-377", "L-118"]
     let night: Int, info: NightInfo
+    /// What had already happened when the shift began. Calls that answer an earlier choice wait for the next night.
+    let before: Set<String>
+    var echoes = 0
     var pairs: [Pair] = []
     var queue: [Slot], total: Int, arrived = 0, gapT = 0.0, clockP = 0.0
     var calls: [ActiveCall] = []
@@ -59,6 +62,7 @@ final class Shift: Scene {
 
     override init(_ g: Game) {
         night = g.state.night
+        before = g.state.flags
         info = Nights.all[night - 1]
         var q = Content.nights[night]!
         if night >= 2 && night <= 13 {
@@ -124,7 +128,7 @@ final class Shift: Scene {
         case .ambient:
             let pool = Content.ambient.filter {
                 $0.lo <= night && night <= $0.hi && !g.state.usedAmbient.contains($0.id)
-                    && g.state.has($0.ifs) && !gone($0.from) && !gone($0.to)
+                    && fits($0)
             }
             if pool.isEmpty {
                 queue.removeFirst()
@@ -134,9 +138,17 @@ final class Shift: Scene {
             }
             let free = pool.filter { !busy($0.from) && !busy($0.to) }
             if free.isEmpty { return }
-            let last = free.filter { $0.hi <= night + 2 }
-            let use = last.isEmpty || g.state.rng.int(3) == 0 ? free : last
+            // consequences first, up to three a night; then whatever the player hasn't heard in earlier games
+            let echo = free.filter { !$0.ifs.isEmpty }
+            let plain = free.filter { $0.ifs.isEmpty }
+            let wantEcho = !echo.isEmpty && echoes < 3 && g.state.rng.int(4) > 0
+            var use = wantEcho || plain.isEmpty ? echo : plain
+            let fresh = use.filter { !g.heard.contains($0.id) }
+            if !fresh.isEmpty { use = fresh }
+            let last = use.filter { $0.hi <= night + 2 }
+            if !last.isEmpty && g.state.rng.int(3) > 0 { use = last }
             d = use[g.state.rng.int(use.count)]
+            if !d.ifs.isEmpty { echoes += 1 }
             g.state.usedAmbient.insert(d.id)
             if d.lines.contains(where: { active($0.offence) }) {
                 d.tap = night >= 4 && g.state.rng.int(3) == 0
@@ -173,6 +185,11 @@ final class Shift: Scene {
         a.patience = night == 1 ? 90 : 48
         calls.append(a)
         g.sfx(.buzz)
+    }
+    /// May this ambient call come tonight? Conditional calls say themselves who has to be there.
+    func fits(_ c: CallDef) -> Bool {
+        if c.ifs.isEmpty { return !gone(c.from) && !gone(c.to) }
+        return g.state.has(c.ifs) && c.ifs.allSatisfy { $0.hasPrefix("!") || before.contains($0) }
     }
     /// People who have been taken away don't make or receive small talk.
     func gone(_ n: Int) -> Bool {

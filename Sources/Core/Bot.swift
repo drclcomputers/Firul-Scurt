@@ -300,6 +300,13 @@ public enum Gallery {
         var o: [(String, () -> Void)] = [
             ("title", { g.scene = Title(g) }),
             (
+                "endings",
+                {
+                    g.endings = ["e_dead", "e_through", "e_blood"]
+                    g.scene = EndingsPage(g)
+                }
+            ),
+            (
                 "title2",
                 {
                     let s = Title(g)
@@ -590,6 +597,29 @@ public enum Validate {
             fits("rule \(i + 1)", Font.tiny.wrap(n.rule, 200).count, 4)
         }
         fits("continue", F.width(L("Continue - %@% complete", 100)), 210)
+        if EndingsPage.hints.count != Content.endings.count { e.append("ending hints") }
+        for h in EndingsPage.hints { fits("hint", F.wrap(L(h), 440).count, 1) }
+        fits("not found", F.width(L("Not found yet")), 440)
+        fits("go back", Font.tiny.width(L("Click anywhere to go back.")), 440)
+        let people = [
+            31: "prof", 34: "pana", 36: "veta", 47: "tudor", 35: "iustin", 32: "marcu",
+        ]
+        for c in Content.ambient where !c.ifs.isEmpty {  // conditional calls must know who may be missing
+            for n in [c.from, c.to] {
+                if let p = people[n], !c.ifs.contains(where: { $0.hasSuffix(p + "_taken") }) {
+                    e.append("\(c.id) ignores \(p)_taken")
+                }
+            }
+        }
+        for c in Content.ambient where !c.ifs.isEmpty {
+            for n in c.lo...c.hi {
+                let t = Game(saveURL: nil, lang: Loc.lang)
+                t.state.night = n
+                t.state.flags = Set(c.ifs.filter { !$0.hasPrefix("!") })
+                if !Shift(t).fits(c) { e.append("\(c.id) can never come on night \(n)") }
+            }
+        }
+        for c in Content.ambient where c.to == 0 && c.hi > 12 { e.append("password for \(c.id)") }
         fits("endings", F.width(L("Endings: %@/%@", 8, 8)), 200)
         for k in ["The next day", "Two days later", "Three days later", "Four days later"] {
             fits(L(k), Font.head.width(L(k)), 500)

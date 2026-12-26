@@ -134,6 +134,16 @@ enum Cast {
         "a_dog": (.woman, nil), "b_bus": (.woman, nil), "b_truck": (nil, .man),
         "b_wal": (nil, .child), "b_queue2": (.woman2, .oldWoman), "b_school": (.oldMan, nil),
         "n5_steaua": (.woman, nil),
+        "c_hen": (.oldWoman, nil), "c_talks": (.oldMan, nil), "c_nobody": (nil, .dark),
+        "c_hat": (.oldWoman, .man2), "c_beard": (nil, .oldMan), "c_mushroom": (.woman, nil),
+        "c_platform": (.man2, .woman), "c_plate": (.woman, nil), "c_control": (.dark, nil),
+        "d_sandu1": (.oldWoman, nil), "d_lili1": (.woman2, nil), "d_lili2": (nil, .woman2),
+        "d_pana1": (.woman, nil), "d_pharm": (.oldWoman, .woman), "d_ducks1": (nil, .woman),
+        "d_ducks3": (nil, .woman), "d_ducks4": (.woman2, nil), "d_veta1": (nil, .dark),
+        "d_nurse2": (.woman2, nil), "d_provo": (nil, .man), "d_boy1": (.man2, nil),
+        "d_orange1": (.child, nil), "d_iustin1": (nil, .man), "d_tudor": (nil, .oldWoman),
+        "d_pen2": (.oldWoman, .woman), "d_marcu1": (nil, .oldWoman), "d_radio": (.oldMan, nil),
+        "d_egg": (.oldWoman, nil), "d_florica": (.woman, nil), "d_valve2": (.woman2, nil),
         "n12_strike": (nil, .man), "n13_station": (.dark, nil), "f_dumitru": (.man2, nil),
     ]
     static func voice(_ d: CallDef, _ who: Character) -> Voice {

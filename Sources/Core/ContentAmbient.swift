@@ -4,6 +4,7 @@
 // For a copy, see <https://opensource.org/licenses/MIT>.
 
 // Ambient calls fill the "&" slots. n=lo-hi limits the nights they may appear on.
+// Those with if=... (from @d_ on) answer something the player did on an earlier night, and get priority.
 enum Ambient {
     static let text = #"""
         @a_bread 26>27 n=1-10
@@ -515,5 +516,556 @@ enum Ambient {
         B Which way?
         A!timis Toward Belgrade. They're showing Timișoara. You can see the tanks from my workshop, in colour, and I haven't got a colour set.
         B I'm coming over.
+        @c_lift 42>46 n=1-12
+        ? Block A4. The repair co-op, please. It's about the lift.
+        A The lift's stuck between four and five.
+        B Is there anybody in it?
+        A Mr. Petrescu. Since yesterday.
+        B What does he say?
+        A That it's warmer than his flat.
+        @c_statue 12>46 n=1-12
+        ? The Town Hall. The repair cooperative.
+        A The statue in the park has lost a hand.
+        B Which one?
+        A The one that points to the future.
+        B I can do you a new one by Friday. Which way should it point?
+        A ...Make it one that's in a pocket.
+        @c_cake 28>26 n=1-10
+        ? The Carpați, the kitchen. The bakery.
+        A I need a cake for two hundred people.
+        B Made of what?
+        A Candles. By the time they've blown them all out, nobody can see that there's no cake.
+        @c_library 25>23 n=1-11
+        ? The lyceum, the library. The printing house, please.
+        A You've sent us the same book forty times.
+        B It's volume thirty-one.
+        A The pupils would like something with a plot.
+        B Try the index. A lot goes on in there.
+        @c_twins 16>12 n=1-12
+        ? The maternity. The Town Hall, the registry.
+        A We've got twins. The father wants to call them Plan and Congress.
+        B Two boys?
+        A Two girls.
+        B Tell him to sleep on it. And tell the mother to hide the pen.
+        @c_umbrella 45>18 n=1-12
+        ? The Home for the Elderly. The station, lost property.
+        A Mrs. Aurora left an umbrella on a train.
+        B When?
+        A In 1944.
+        B What did it look like?
+        A Black.
+        B Just a moment... Has it got a duck's head for a handle?
+        @c_hen 43>13 n=2-12
+        ? Block B2, Mrs. Popa. The militia, please. It's about a hen that isn't mine.
+        A There's a hen on my balcony.
+        B Whose is it?
+        A Nobody's. She's visiting.
+        B Does she lay?
+        A Sergeant, a guest is a guest. I don't ask her what she does.
+        @c_snow 47>26 n=1-11
+        ? The Patria cinema. The bakery, please.
+        A Have you got any flour? I need snow for the stage.
+        B If I had flour, Mr. Tudor, I'd be baking bread.
+        A And what are you baking?
+        B Snow.
+        @c_score 17>13 n=1-12
+        ? The fire brigade. The militia post. It's about the football.
+        A Sunday, same as last year?
+        B You lost last year.
+        A The referee was your lieutenant.
+        B He still is.
+        A Then write down that we lost, and we'll just come for the beer.
+        @c_exam 44>15 n=2-10
+        ? The student hostel. The Polyclinic. I need a doctor's note.
+        A I've got an exam tomorrow. What can I catch by morning?
+        B What's it in?
+        A Scientific atheism.
+        B Then God help you. I'll put bronchitis.
+        @c_shoes 27>48 n=5-12
+        ? Alimentara number five. The garrison, the supply office.
+        A Comrade, about your six hundred left boots.
+        B Yes?
+        A A lorry's just unloaded six hundred right ones here.
+        B Don't move. Don't tell anybody. I'm coming over.
+        @c_mushroom 37>15 n=1-9
+        ? The Ionescu flat. The Polyclinic, and quickly.
+        A My husband's eaten a mushroom.
+        B From the forest?
+        A From the wall. In the bathroom.
+        B And how does he feel?
+        A He's asking if there's another.
+        @c_census 12>43 n=2-12
+        ? The Town Hall, the census. Block B2, the hall phone.
+        A How many people live in flat eleven?
+        B Officially?
+        A Officially.
+        B Three.
+        A And at mealtimes?
+        B Nobody. There aren't any mealtimes.
+        @c_talks 42>46 n=2-11
+        ? Block A4. The repair shop. It's my radio.
+        A It talks at night, all on its own.
+        B What does it say?
+        A!slander That he's a genius. I've pulled the plug out, and it goes on saying it. The old fool's got into the wiring.
+        B That's your neighbour's radio, uncle.
+        A That's what I mean. He's in everybody's.
+        @c_slice 22>26 n=2-11
+        ? The boiler shop. The bakery, please. I'm on my break.
+        A Have you any bread left for the nightshift?
+        B I've got portraits. They sent forty of them, for the window.
+        A And bread?
+        B!slander If you could slice him, comrade, the whole town would be fat by now.
+        A Keep me one. One of the loaves.
+        @c_string 57>44 n=3-12
+        ? Public phone, the market. The student hostel. My son's on the second floor.
+        A Did the parcel arrive?
+        B It arrived, Father. Open, but it arrived.
+        A And the sausage?
+        B!slander They left me the string. Those thieves with their Party cards would steal the smell, and then they'd want to be applauded for it.
+        A Boil the string. I rubbed it with garlic.
+        @c_teeth 45>34 n=3-11
+        ? The Home for the Elderly. Mr. Pană, at home, please.
+        A Mr. Pană, the residents have had a collection.
+        B How much?
+        A!market Eleven gold teeth. For that we want one proper dinner for thirty people. Soup, and something that had a mother.
+        B ...Keep the teeth, Matron. I'll send a cart. And you never rang me.
+        @c_oranges 18>28 n=3-12
+        ? The railway station. The Carpați, the kitchen door.
+        A Wagon nine's got a hole in it.
+        B What's coming out?
+        A!market Oranges. For export. Two crates could fall out by midnight, for a carton of Kent.
+        B Let them fall gently.
+        @c_nobody 46>57 n=4-12
+        ? The repair co-op. The public phone at the market. He'll say his name's Nobody.
+        A Are you Nobody?
+        B Who else?
+        A!market Four picture tubes, for colour sets. Two thousand for the lot, or a gearbox.
+        B What sort of gearbox?
+        A The sort with gears.
+        @c_pump 46>44 n=4-12
+        ? The repair co-op. The student hostel, please. The boy with the glasses.
+        A Your pump's ready.
+        B Does it hold the air?
+        A!flee For an hour. The Danube takes forty minutes, if you don't stop halfway to think.
+        B I've already done the thinking.
+        @c_moon 57>54 n=4-12
+        ? Public phone. A trunk call to Orșova, please. The lock-keeper's wife.
+        A Is your husband on duty on Sunday?
+        B Till six.
+        A!flee My sister and the little one will be in the reeds at five. All he has to do is look at the moon.
+        B He's always been fond of the moon.
+        @c_plate 25>47 n=5-12
+        ? The lyceum, the art room. The Patria cinema.
+        A Do you still have that roller for the posters?
+        B What are you putting up?
+        A!print Nothing I could sign. Fifty sheets, by night, on every door in Mill Street. One picture: an empty plate.
+        B Shall I leave room for a title?
+        A It doesn't need one.
+        @c_mild 58>24 n=4-13
+        ? The night pharmacy. The newspaper, please. Miss Rusu.
+        A There's a mistake in your weather report.
+        B Where?
+        A It says "mild".
+        B I know, dear. I wrote it in two coats.
+        @c_sack 26>35 n=6-12
+        ? The bakery. Father Iustin, please.
+        A Father, I've got a sack left over.
+        B Of flour?
+        A!code Of ripe walnuts. He's been behind the oven since Tuesday, and now he's started singing.
+        B Then he's better. Bring him at dusk. And teach him to hum.
+        @c_quinces 37>36 n=6-12
+        ? The Ionescu flat. Mrs. Olaru, please.
+        A Tanti Veta, how long do you boil quinces?
+        B What quinces, dear?
+        A Quinces. The fruit. My mother-in-law found four.
+        B Oh! ...Oh, THAT kind. An hour, dear. Goodness me. An hour.
+        @c_chairs 22>35 n=9-13
+        ? The boiler shop. Father Iustin.
+        A Father, would you bless a chair?
+        B What sort of chair?
+        A!gather Two hundred of them. We're putting them in front of the Committee on Thursday morning, and we're going to sit down.
+        B I'll bless the people. The chairs will manage.
+        @c_dignity 44>25 n=9-13
+        ? The hostel. The lyceum, the staff room.
+        A Sir, how do you spell "dignity"?
+        B What's it for?
+        A!gather A bedsheet. Six of them, sewn together. We're carrying it down Mill Street on Friday, the whole hostel.
+        B ...Start well over to the left. It's longer than you think.
+        @c_platform 18>42 n=11-13
+        ? The station. Block A4, please, my wife. I'm not allowed to use this telephone.
+        A Is the boy asleep?
+        B Yes. Where are you?
+        A!timis On the platform. The Timișoara train's come in empty. There's no glass left on one side, and the driver's sitting on the step and won't talk.
+        B Come home. Just come home.
+        @c_loaves 26>15 n=11-13
+        ? The bakery. The Polyclinic, please.
+        A We've been told to bake four thousand loaves for the garrison.
+        B For when?
+        A For tomorrow. The garrison's got two hundred men.
+        B ...Then who else is coming?
+        A That's what I wanted to ask you.
+        @c_hat 45>53 n=11-13
+        ? The Home for the Elderly. A trunk call to Cluj, for Mrs. Aurora. She'll shout. She always shouts at Cluj.
+        A Ilie? Speak up, I've got a finger in the other ear!
+        B!timis They're in the square here too, Grandmother! Because of Timișoara! Students, workers, everybody!
+        A Are you wearing a hat?
+        B Grandmother!
+        A If you're going to do it, do it in a hat.
+        @c_red 12>11 n=10-13
+        ? The Town Hall. The County Committee.
+        A We've run out of red cloth.
+        B Use the reserve.
+        A The reserve's been cut up. By the metre.
+        B What does anybody want with so much red cloth?
+        A There's some yellow missing too. And some blue.
+        @c_bill 28>33 n=9-13
+        ? The Carpați. The Văcaru residence, please.
+        A Madam, your bill stands at eleven thousand lei.
+        B Send it to the Works.
+        A The Works sent it back.
+        B Then send it to the County.
+        A The County asks if you could pay tonight, madam. In cash. They're asking everybody.
+        @c_eternal 24>25 n=10-13
+        ? The newspaper. The lyceum, please. A question of grammar.
+        A What's the past tense of "eternal"?
+        B There isn't one.
+        A There's going to have to be.
+        @c_frozen 17>15 n=9-13
+        ? The fire brigade. The Polyclinic.
+        A They've ordered us to fill the engine and point it at the square.
+        B Is there a fire in the square?
+        A Not that I can see. There are people.
+        B So what are you doing?
+        A I've reported that the pump's frozen. I'm sitting next to it, holding its hand.
+        @c_gate 48>26 n=9-13
+        ? The garrison kitchen. The bakery.
+        A Could you send the bread to the back gate from now on?
+        B Why?
+        A The lads at the front aren't allowed to talk to anybody. They look at your girl as if she were a window.
+        B Then I'll send her twice a day.
+        @c_bandages 57>58 n=8-13
+        ? Public phone, the market. The night pharmacy.
+        A Have you got any bandages?
+        B How many?
+        A All of them. For Thursday.
+        B How do you know you'll be hurt on Thursday?
+        A We don't. We're just good housekeepers.
+        @c_prague 24>55 n=7-12
+        ? The newspaper. An international line, Prague, the sister paper. Permit K-204.
+        A Comrades! A few lines about your achievements this month?
+        B The government's resigned.
+        A ...Anything about agriculture?
+        B It's resigned too.
+        @c_collar 33>55 n=4-12 refuse
+        ? Madam Văcaru. International, Vienna, the furrier. A permit? Do I sound to you like a woman with a permit?
+        A Is my collar ready?
+        B Yes, madam. Shall we send it to you?
+        A Good God, no. Keep it there. I'll collect it in person.
+        @c_wolf 12>28 n=3-12
+        ? The Town Hall, the culture department. The Carpați.
+        A What do you do with your bones?
+        B Soup.
+        A And after the soup?
+        B Another soup. Why?
+        A The zoo rang. The wolf's asking.
+        @c_beard 25>43 n=5-12
+        ? The lyceum. Block B2, Mr. Costea, please.
+        A Mr. Costea, you've got a white beard. We need a Father Frost for the school party.
+        B What would I have to do?
+        A Hand out the presents.
+        B What presents?
+        A That's what the beard's for. They'll look at the beard.
+        @c_control 51>18 n=2-12
+        ? Bucharest, railway control. Valea Rece, the station.
+        A Where's your 23:10?
+        B It left at 23:10.
+        A On which day?
+        B You've never asked me that before.
+        @c_yard 43>42 n=4-12
+        ? Block B2. Block A4, the hall phone.
+        A Have you got heating over there?
+        B Ten minutes, at seven.
+        A We get ours at six. If we all ran across the yard, everybody could have twenty.
+        @d_sandu1 42>0 n=3-7 if=sandu_taken
+        ? Block A4. No, don't put me through to anybody. I'm Sandu's mother.
+        A He's twenty-four. He told a joke on the telephone. Eighteen months, they said.
+        A Somebody must have heard it. I keep trying to think who was on that line.
+        A He always liked you people at the Exchange. He said you sounded tired.
+        A Well. Good evening.
+        @d_sandu2 42>44 n=4-9 if=!sandu_taken
+        ? It's Sandu, block A4. My cousin, at the hostel. I'll behave.
+        A I've got a new one.
+        B No.
+        A It's about a telephone operator.
+        B Sandu!
+        A He hears a joke, and the next day he still hasn't told anybody. That's all. That's the joke.
+        @d_lili1 43>12 n=3-8 if=lili_taken
+        ? Block B2, second floor. The Town Hall, please. My name's Lili. They'll know.
+        A My husband's at the Canal. Who do I give his boots to?
+        B Did he go without boots?
+        A He went without anything. He was in a telephone box.
+        B Leave them at the counter. Write his name inside.
+        A I've written mine in too. So he knows where they come from.
+        @d_lili2 57>43 n=4-10 if=!lili_taken
+        ? Public phone, the market. Block B2, my wife. I'm sober. You can smell the receiver.
+        A Lili, I've got a chicken.
+        B What sort of chicken?
+        A A whole one. With a head.
+        B ...Come home. The door's open.
+        A You see? For the chicken, it's open.
+        @d_pana1 34>0 n=4-10 if=pana_taken
+        ? The Pană residence. It's his wife. I don't need a number.
+        A They've sealed the cellar. They counted the jars, and then they ate one.
+        A I'm not asking for anything. He used to ring at this time, from the shop. I picked up out of habit.
+        A Can I stay on the line a little? You don't have to say anything. You never do.
+        @d_pana2 27>43 n=4-10 if=pana_friend,!pana_taken
+        ? Pană, at the Alimentara. Block B2, the hall. It's for your lady, not for you.
+        A Miss Ana? Tell your husband that a bone's come in. With something on it.
+        B Mr. Pană, he can hear you. He's the one who connected us.
+        A Then good evening to him too! You see how much time that saves?
+        = pass ana:3
+        @d_pharm 57>58 n=4-10 if=pharm_taken
+        ? Public phone, the market. The night pharmacy.
+        A Miss, my heart drops. Same as always.
+        B The lady who used to serve you isn't here any more.
+        A When's she coming back?
+        B There's a list of staff on the door. She isn't on it.
+        @d_ducks1 54>41 n=5-11 if=couple_taken
+        ? A trunk call from Orșova. An old woman. Number 41, the seamstress.
+        A Mihaela? The dog hasn't barked.
+        B This is her mother. Mihaela isn't here.
+        A Has she left?
+        B She got as far as the platform.
+        A ...Then I'll let the dog in.
+        @d_ducks2 41>0 n=5-9 if=couple_careful,!couple_taken
+        ? Mihaela Dinu, on Willow Street. No number tonight. Just you.
+        A You coughed, the other night. I was talking about ducks.
+        A I've thought about it a lot. You only cough like that for somebody.
+        A Your wife's coat has a torn lining. The whole stairwell's seen it. Tell her to bring it on Thursday. It won't cost her anything.
+        = pass ana:4
+        @d_ducks3 55>41 n=11-13 if=couple_free
+        ? International. This is Vienna calling, for number 41. An incoming call doesn't need a permit, does it?
+        A Mrs. Dinu? I'm to tell you that the trousers have arrived.
+        B Both legs?
+        A Both. They're drying on the radiator. It's warm all day here. They keep going over to touch it.
+        = pass trust:1
+        @d_ducks4 55>38 n=11-13 if=mihaela_free
+        ? International, Trieste. Number 38, engineer Stan. The young lady says she hasn't got many coins.
+        A Radu? It's me. There's a river here as well.
+        B The phone rang that night, and then it stopped. I thought it was a wrong number.
+        A It was me.
+        B ...Are you warm?
+        A I've got your trousers on. They're too big.
+        @d_prof1 25>0 n=6-12 if=prof_taken
+        ? The lyceum. It's Ilie, the caretaker. I'm not after a number.
+        A The professor's satchel's still here. The brown one, with one buckle.
+        A I opened it. Thirty-one essays, all marked. He gave everybody ten out of ten.
+        A I'll hand them out on Monday. I just wanted somebody to know.
+        @d_prof2 44>45 n=7-13 if=prof_taken
+        ? The student hostel. The Home for the Elderly, please.
+        A We've heard that Mr. Aurel knows the professor's poem by heart. The one about the snow.
+        B He knows half of it.
+        A We've got the other half. Could you put him on?
+        B ...One moment. He wants to stand up for it.
+        @d_prof3 31>0 n=6-12 if=prof_safe,!prof_taken
+        ? Harap. No, nobody else tonight. I'd like to dedicate something to you.
+        A It's a very short poem. It's called "The Cough".
+        A "In the middle of the night a stranger caught cold, and that's why I'm still here." That's the whole thing.
+        A It doesn't rhyme. I hope you'll forgive me. Neither did you.
+        = pass trust:1
+        @d_prof4 46>31 n=6-11 if=!prof_taken
+        ? The repair cooperative. Professor Harap.
+        A Your cake's ready.
+        B Does the "e" still slip?
+        A I've raised it. Now it sits a little above the others.
+        B Leave it there. It's been through a lot.
+        @d_veta1 46>36 n=7-13 if=veta_taken
+        ? The repair co-op. Number 36, please. Yes, I know. Let it ring.
+        A Good evening. Is that Mrs. Olaru's kitchen?
+        B This flat's sealed. Who's speaking?
+        A Nobody. It's about the cabbage rolls.
+        B What about the cabbage rolls?
+        A If you're going to eat them, let them rest until Thursday.
+        @d_veta2 35>46 n=7-13 if=veta_taken,!iustin_taken
+        ? Father Iustin. The repair cooperative, please.
+        A Somebody's been leaving jars on Mrs. Olaru's doorstep. Empty ones, washed.
+        B How many?
+        A Nineteen, as of this morning.
+        B Who's bringing them, Father?
+        A I think it's what was in them.
+        @d_veta3 36>0 n=7-12 if=veta_safe,!veta_taken
+        ? It's Veta, dear. I haven't got a number for you tonight.
+        A You ought to do something about that cough. I've left a jar with your wife. It's honey. It really is honey.
+        A Don't thank me. I'm deaf in that ear.
+        = pass ana:4
+        @d_nurse1 16>15 n=8-12 if=ilinca_taken
+        ? The maternity. The Polyclinic, personnel.
+        A We're a nurse short.
+        B We sent you a replacement.
+        A She's from the poultry farm.
+        B It was an exchange.
+        A Every evening she counts the babies and asks me which ones are laying. Give us back Ilinca.
+        @d_nurse2 15>0 n=8-12 if=!ilinca_taken
+        ? The Polyclinic. It's Nurse Ilinca. It's you I want, just for a second.
+        A Is your wife the one in the ugly coat? She waited here for four hours today, and gave up her turn twice.
+        A I've put her at the front of the book. In ink. If anyone asks, she was always there.
+        = pass ana:4
+        @d_provo 14>56 n=6-11 if=provo1
+        ? The Inspectorate. The public telephone at the station. Yes, the one that's out of order.
+        A We've had a slip about you.
+        B About me? But I'm one of yours!
+        A I know. It says you shouted "Death to the tyrant". It's very well written.
+        B You told me to shout it!
+        A It doesn't say that on the slip.
+        @d_boy1 57>43 n=11-13 if=deserter
+        ? Public phone, the market. Block B2, please. I don't know the name. It's the flat where I washed the plate.
+        A Is that the lady with the ugly coat?
+        B Who's this?
+        A I ate standing up in your kitchen. I've found some winter shoes.
+        B Are you warm?
+        A I'm in the middle of a queue, ma'am. It's the warmest place there is.
+        = pass trust:1
+        @d_boy2 13>48 n=11-13 if=boy_sold
+        ? The militia post. The garrison, the duty officer.
+        A That boy we sent you. He left his belt here.
+        B He won't be needing it.
+        A Is he on leave?
+        B ...Keep the belt, Sergeant.
+        @d_orange1 37>0 n=8-12 if=orange_given
+        ? Hello? It's Ionuț. I want to talk to YOU.
+        A I've eaten the orange. It took me two days.
+        A I put the pips in the pot with the onion. Mama says nothing will come up.
+        A If something comes up, half of it's yours. I've written your name on that side.
+        A I don't know your name. I wrote "Exchange".
+        = pass trust:1
+        @d_orange2 45>27 n=8-12 if=kid_orange
+        ? The Home for the Elderly. The Alimentara, please.
+        A Mr. Aurel would like to know what an orange costs.
+        B There aren't any.
+        A He knows. He promised one to a child over the telephone. He's Father Frost this year.
+        B ...Tell Father Frost I've got a lemon. We could paint it.
+        @d_valve1 22>12 n=7-12 if=valve_dead
+        ? The boiler shop. The Town Hall, the registry.
+        A I've got two names for you. Moga, Vasile. Lupu, Ion.
+        B Promotions or deaths?
+        A The newspaper says promotions.
+        B And what do you say?
+        A I washed them. Put the other one.
+        @d_valve2 15>22 n=7-12 if=valve_burst,!valve_dead
+        ? The Polyclinic, the burns ward. The boiler shop, please.
+        A Your two men are awake.
+        B Thank God. What are they saying?
+        A One of them wants to know if he'll lose the shift's pay.
+        B Tell him I clocked him out myself. At six, like everybody.
+        @d_iustin1 45>35 n=10-13 if=iustin_taken
+        ? The Home for the Elderly. The parish house. Yes, I know. But Mr. Aurel insists.
+        A Father?
+        B The priest's away. This is the demolition crew.
+        A Mr. Aurel would like to confess.
+        B Lady, I drive a bulldozer.
+        A He says in that case you go first. He's listening.
+        @d_iustin2 12>35 n=10-13 if=church_vigil,!iustin_taken
+        ? The Town Hall. Father Iustin, please.
+        A Father, the bulldozer driver won't go in.
+        B Did he say why?
+        A He says there are forty old women in there, and one of them's his mother.
+        B She's brought him his gloves. Tell him they're on the altar.
+        @d_stefan1 22>0 n=10-12 if=stefan_taken
+        ? The boiler shop. I don't want a number. Munteanu always did the ringing.
+        A They took him from beside the valve. He asked them to wait till he'd closed it. They didn't wait.
+        A Nobody else knows how to close it. We've been standing around it since Friday.
+        A If you know who gave them his name, tell him it's at nine bars.
+        @d_stefan2 22>26 n=10-12 if=strike,!stefan_taken
+        ? The boiler shop. The bakery, please.
+        A There are forty men here, sitting on a floor. Have you got anything?
+        B Yesterday's.
+        A Yesterday's is fine. What do we owe you?
+        B Stay sitting.
+        @d_tudor 25>47 n=10-13 if=tudor_taken
+        ? The lyceum. The Patria cinema. The children are asking about Saturday.
+        A Is there a film?
+        B There's nobody to show it. The projectionist's gone.
+        A And who are you?
+        B I clean the seats. I found a ticket under row four, seat nine. It says: "The Rooster isn't one man."
+        A ...Don't throw it away.
+        @d_rooster 47>0 n=10-12 if=rooster_safe,!tudor_taken
+        ? The Patria. I don't need a line. Are you alone there?
+        A I've put two tickets aside for you. Row four, seats nine and ten.
+        A There's no date on them. The film isn't finished yet.
+        A They say it's good. At the end, the whole audience stands up.
+        @d_lidia 24>23 n=10-12 if=lidia_taken
+        ? The newspaper. It's Lidia Rusu. Yes. I'm back. The printing house.
+        A Vasile, I've forgotten where we'd got to.
+        B Page one. Are you all right?
+        A For two days they asked me what colour ink is. I said black. I said less black.
+        B I've found you a chair with a back to it.
+        @d_pen1 14>0 n=10-12 if=informer
+        ? Dobre. Stay on the line, colleague. Colleague! It sounds different now, doesn't it?
+        A Your first report was very neat. "Mrs. Popa keeps a hen." I laughed for a whole minute.
+        A Next time write to me about people. I already know about the hens.
+        @d_pen2 43>42 n=10-13 if=informer
+        ? Block B2, Mrs. Popa. Block A4... Hm. I'll be quick.
+        A Dear, about that thing we were talking about.
+        B Which thing?
+        A The THING. I can't, on this line.
+        B Why not? It's only the operator.
+        A That's what I mean.
+        @d_marcu1 16>32 n=13-13 if=marcu_taken
+        ? The maternity. Dr. Marcu's flat, please. I know she isn't there.
+        A Is there anybody in?
+        B Her neighbour. I'm feeding the cat.
+        A We've got a birth tonight, and nobody to do it. She kept a notebook, in the kitchen drawer.
+        B Here it is. On the first page it says "Don't be afraid".
+        A Read me the second one.
+        @d_marcu2 14>13 n=11-13 if=marcu_watched,!marcu_taken
+        ? The Inspectorate. The militia, please. It's about a man of ours.
+        A Our man outside Dr. Marcu's window hasn't reported since yesterday.
+        B He's not outside the window any more, Major.
+        A Where is he, then?
+        B On the second floor. She made him tea. He says he can see her much better from there.
+        @d_minister 51>21 n=11-13 if=minister_reported
+        ? Bucharest, the Ministry. The Works, Director Văcaru. This is the new Minister.
+        A Văcaru, did you talk to my predecessor on the night of the storm?
+        B What predecessor?
+        A Very good. You'll go far.
+        B How far do you mean, comrade Minister?
+        @d_radio 43>46 n=12-13 if=costea
+        ? Block B2, Mr. Costea. The repair cooperative.
+        A I've got eleven people round my radio.
+        B Isn't it loud enough?
+        A It's too small. Can you make it any bigger?
+        B Stand it in a saucepan. An empty one. You're bound to have one.
+        @d_egg 43>0 n=4-10 if=egg
+        ? Mrs. Popa, from block B2. It's about that egg you never saw.
+        A The hen's stopped laying. It's the cold. I've put her in the wardrobe.
+        A Your wife came and sang to her. I'm not saying that it helped.
+        A I'm only saying that there's something on your doormat.
+        = pass ana:4
+        @d_socks 53>48 n=12-13 if=dumitru_taken
+        ? A trunk call from Cluj. The garrison, please. I'm Private Dumitru's mother.
+        A He hasn't written.
+        B Private who, madam?
+        A Dumitru. Size forty-three. I've knitted him some socks.
+        B There's nobody of that name here.
+        A Then give them to somebody with cold feet. They're already knitted.
+        @d_sky 48>53 n=12-13 if=dumitru_sky,!dumitru_taken
+        ? The garrison. Private Dumitru. My mother, in Cluj. I've swapped my bread for this call.
+        A Mama, I told the others. About the sky.
+        B What did they say?
+        A Nothing. But at target practice today nobody hit anything. The sergeant's never seen such bad soldiers.
+        B I'm so proud of you all.
+        @d_florica 42>0 n=12-12 if=tim_heard
+        ? Block A4. It's Florica. You put my sister through to me.
+        A You weren't allowed to. I know that.
+        A She's alive. She's under a table with the neighbours. They've got a radio, and half a cake.
+        A I wanted you to have that too.
+        = pass trust:1
+        @d_veal 11>28 n=8-12 if=party_mad
+        ? The County Committee. The Carpați.
+        A It's about the veal.
+        B What veal?
+        A Correct. And about the birthday.
+        B Whose birthday?
+        A Correct. You're a credit to the catering trade.
         """#
 }

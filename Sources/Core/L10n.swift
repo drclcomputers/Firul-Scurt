@@ -328,5 +328,16 @@ public enum Loc {
         Four days later
         Continue - %@% complete
         Endings: %@/%@
+        ENDINGS
+        Not found yet
+        Click anywhere to go back.
+        Somebody's waiting for you at home, in the cold. Forget about her.
+        The Major doesn't stay annoyed for ever. Find out what he does the fourth time.
+        A good pen, given as a present, gets paid for later.
+        On the last night, ask for something to read.
+        Few slips, many friends. And a certain order never arrives.
+        At first light, do exactly as you're told.
+        There's a lever behind your chair. Have you never wondered what it's for?
+        Don't stand out. Not for good, not for bad. Just hold on.
         """#
 }
