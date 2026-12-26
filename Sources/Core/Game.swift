@@ -63,6 +63,10 @@ struct Settings: Codable {
 }
 
 public final class Game {
+    /// Shown on the title screen. For a new release, change it here and in
+    /// Support/Info.plist, then push the tag "v" + version.
+    public static let version = "1.4"
+    public static let build = "8"
     public static let W = 640, H = 360
     public let canvas = Canvas(W, H)
     public var cues: [Cue] = []
@@ -306,6 +310,7 @@ final class Title: Scene {
         c.text(
             L("Night-Shift Switchboard Operator. Valea Rece, Romania, 1989."), 43, 131, .body,
             P.snow)
+        c.text("v" + Game.version, 12, 12, .body, P.snow)
         let all = Content.endings
         let seen = all.filter { g.endings.contains($0.id) }.count
         c.textR(L("Endings: %@/%@", seen, all.count), 628, 12, .body, P.creamHi)

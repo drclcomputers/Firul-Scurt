@@ -27,6 +27,12 @@ for l in Lang.allCases {
         problems += p
     }
 }
+if let p = try? String(contentsOfFile: "Support/Info.plist", encoding: .utf8),
+    !p.contains("<key>CFBundleShortVersionString</key><string>\(Game.version)</string>")
+{
+    problems.append("version")
+    print("  Support/Info.plist and Game.version (\(Game.version)) don't match")
+}
 Loc.set(.en)
 if CommandLine.arguments.contains("text") { exit(problems.isEmpty ? 0 : 1) }
 if CommandLine.arguments.count > 2, CommandLine.arguments[1] == "gallery" {
