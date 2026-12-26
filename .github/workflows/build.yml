@@ -7,25 +7,54 @@
 name: Build
 on: [push, pull_request, workflow_dispatch]
 permissions:
-  contents: read
+    contents: read
 jobs:
-  linux:
-    runs-on: ubuntu-22.04
-    container: swift:5.10-jammy
-    steps:
-      - uses: actions/checkout@v4
-      - run: swift run -c release Checks text
-      - run: bash build_linux.sh
-      - uses: actions/upload-artifact@v4
-        with: { name: FirulScurt-linux, path: dist/linux }
-  windows:
-    runs-on: windows-2022
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: compnerd/gha-setup-swift@main
-        with: { swift-version: swift-6.1.3-release, swift-build: 6.1.3-RELEASE }
-      - run: ./build_windows.ps1
-        shell: pwsh
-      - uses: actions/upload-artifact@v4
-        with: { name: FirulScurt-windows, path: dist/windows }
+    linux:
+        runs-on: ubuntu-22.04
+        container: swift:5.10-jammy
+        steps:
+            - uses: actions/checkout@v4
+            - name: The tag matches the version in Game.swift
+              if: startsWith(github.ref, 'refs/tags/v')
+              run: grep -qF "static let version = \"${GITHUB_REF_NAME#v}\"" Sources/Core/Game.swift
+            - run: swift run -c release Checks text
+            - run: bash build_linux.sh
+            - uses: actions/upload-artifact@v4
+              with: { name: FirulScurt-linux, path: dist/linux }
+    windows:
+        runs-on: windows-2022
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v4
+            - uses: compnerd/gha-setup-swift@main
+              with:
+                  {
+                      swift-version: swift-6.1.3-release,
+                      swift-build: 6.1.3-RELEASE,
+                  }
+            - run: ./build_windows.ps1
+              shell: pwsh
+            - uses: actions/upload-artifact@v4
+              with: { name: FirulScurt-windows, path: dist/windows }
+    # Only for tags such as v1.0: puts both versions on the release page, creating the release if there isn't one yet.
+    release:
+        if: startsWith(github.ref, 'refs/tags/v')
+        needs: [linux, windows]
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        env:
+            GH_TOKEN: ${{ github.token }}
+            TAG: ${{ github.ref_name }}
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/download-artifact@v4
+              with: { path: dl }
+            - run: |
+                  set -euo pipefail
+                  for os in linux windows; do cp -r LICENSE Licenses "dl/FirulScurt-$os/"; done
+                  chmod +x dl/FirulScurt-linux/firul-scurt
+                  tar czf FirulScurt-linux.tar.gz -C dl FirulScurt-linux
+                  (cd dl && zip -qr ../FirulScurt-windows.zip FirulScurt-windows)
+                  gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "Firul Scurt $TAG" --generate-notes
+                  gh release upload "$TAG" FirulScurt-linux.tar.gz FirulScurt-windows.zip --clobber

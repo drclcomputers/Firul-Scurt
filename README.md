@@ -57,6 +57,8 @@ Pick one on the title screen, even halfway through a game.
 
 ## Install
 
+**Just want to play?** Download the game for macOS, Windows or Linux from the [latest release](https://github.com/drclcomputers/Firul-Scurt/releases/latest). The steps below are for building it yourself.
+
 ### macOS 12 or later
 
 Open `FirulScurt.xcodeproj` in Xcode and press **Run**. Or, with the Command Line Tools installed (`xcode-select --install`):
