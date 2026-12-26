@@ -11,7 +11,7 @@ A pixel-art switchboard game set in Romania, 20 November to 22 December 1989.
 
 ![Answering a call, connecting it, listening in and sending a report](docs/gameplay.gif)
 
-*Firul scurt*, "the short wire", was the nickname of the Party's private telephone line. You're the new night operator in a small town. Your wife Ana is due in December. Major Dobre of the Securitate would like you to listen, and to send him a slip whenever somebody says the wrong thing.
+_Firul scurt_, "the short wire", was the nickname of the Party's private telephone line. You're the new night operator in a small town. Your wife Ana is due in December. Major Dobre of the Securitate would like you to listen, and to send him a slip whenever somebody says the wrong thing.
 
 You work fourteen night shifts, spread over those five weeks. You don't know what's coming. Neither does he.
 
@@ -86,28 +86,24 @@ powershell -ExecutionPolicy Bypass -File build_windows.ps1
 
 The script fetches SDL2 from its official releases and puts everything the game needs in `dist\windows`.
 
-### Or let GitHub build it
-
-On every push, `.github/workflows/build.yml` builds the Linux and Windows versions, and the results are on the run's page under **Artifacts**.
-
 ## Controls
 
-| Do this | How |
-| --- | --- |
-| Answer | Drag a **red** plug to the lit jack |
-| Connect | Drag the **cream** plug of the same pair to the number they want |
-| Refuse or cut off | Pull a plug out and let go |
-| Clear a finished pair (green lamp) | Click either plug, or press its number |
-| Listen in | `LISTEN` under a pair, or `1` to `4` |
-| Report | Click the words in the transcript, then **Send slip** (`R`) |
-| Warn them | **Cough** (`C`) |
-| Older transcripts | `←` `→` |
-| Directory / directives | `Tab` |
-| Speed up talk | Hold `Space` |
-| Hold | `Esc` |
-| Full screen | Mac: the green button. Linux and Windows: `F11` |
+| Do this                            | How                                                              |
+| ---------------------------------- | ---------------------------------------------------------------- |
+| Answer                             | Drag a **red** plug to the lit jack                              |
+| Connect                            | Drag the **cream** plug of the same pair to the number they want |
+| Refuse or cut off                  | Pull a plug out and let go                                       |
+| Clear a finished pair (green lamp) | Click either plug, or press its number                           |
+| Listen in                          | `LISTEN` under a pair, or `1` to `4`                             |
+| Report                             | Click the words in the transcript, then **Send slip** (`R`)      |
+| Warn them                          | **Cough** (`C`)                                                  |
+| Older transcripts                  | `←` `→`                                                          |
+| Directory / directives             | `Tab`                                                            |
+| Speed up talk                      | Hold `Space`                                                     |
+| Hold                               | `Esc`                                                            |
+| Full screen                        | Mac: the green button. Linux and Windows: `F11`                  |
 
-The game saves at the start of every night and deletes the save when you reach an ending.
+The game saves at the start of every night and deletes the save when you reach an ending. The title screen shows how far your saved game is and how many of the eight endings you have found.
 
 ## Hints
 
@@ -126,15 +122,15 @@ Sources/
   Checks/       validates the scripts and plays the game by itself
 ```
 
-| To change | Look in |
-| --- | --- |
-| Calls | `ContentCallsA.swift`, `ContentCallsB.swift` (nights 1 to 14), `ContentAmbient.swift` (random ones) |
-| Newspapers, the Major's calls, rules, pace | `ContentNights.swift` |
-| Evenings at home, interrogations, endings | `ContentEvents.swift` |
-| Translations | `LangRO.swift`, `LangRU.swift`, `LangFR.swift`, `LangDE.swift`, `LangES.swift` |
-| Who sounds like what | `Voices.swift` |
-| Prices and Ana's health | `Home` in `Game.swift` |
-| Pay and suspicion | `settle()` in `Shift.swift` |
+| To change                                  | Look in                                                                                             |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| Calls                                      | `ContentCallsA.swift`, `ContentCallsB.swift` (nights 1 to 14), `ContentAmbient.swift` (random ones) |
+| Newspapers, the Major's calls, rules, pace | `ContentNights.swift`                                                                               |
+| Evenings at home, interrogations, endings  | `ContentEvents.swift`                                                                               |
+| Translations                               | `LangRO.swift`, `LangRU.swift`, `LangFR.swift`, `LangDE.swift`, `LangES.swift`                      |
+| Who sounds like what                       | `Voices.swift`                                                                                      |
+| Prices and Ana's health                    | `Home` in `Game.swift`                                                                              |
+| Pay and suspicion                          | `settle()` in `Shift.swift`                                                                         |
 
 After a change, run one of these:
 
