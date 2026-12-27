@@ -84,9 +84,13 @@ extension Synth {
     }
 }
 
+/// How much people say out loud. Everything they say is always on the transcript.
+public enum Voices: Int, Codable, CaseIterable { case all, few, none }
+
 /// Turns text appearing on screen into syllables: the vowels you read are the vowels you hear.
 struct Speech {
     var wait = 0.0, take = 0
+    var line = "", said = 0  // how much of this line has been spoken so far
     static func vowel(_ ch: Character) -> Int? {
         switch ch.lowercased().first ?? ch {
         case "a", "ă", "à", "á", "ä", "â", "а", "я": return 0
@@ -102,11 +106,19 @@ struct Speech {
         _ g: Game, _ s: String, _ was: Int, _ now: Int, _ v: Voice, _ dt: Double, _ vol: Float = 1
     ) {
         wait -= dt
+        if s != line {
+            line = s
+            said = 0
+        }
+        if g.voices == .none || (g.voices == .few && said >= 4) { return }
         guard now > was, wait <= 0, was < s.count else { return }
         let new = s.dropFirst(max(0, was)).prefix(now - was)
         guard let k = new.lazy.compactMap({ Speech.vowel($0) }).first else { return }
         take = (take + 1) % 3
-        g.cues.append(.voice(Synth.voiceIndex(v, k, take == 0 ? 1 : 0), vol))
+        // softer than they used to be; the few syllables also trail off
+        let soft: Float = g.voices == .few ? 0.5 - 0.09 * Float(said) : 0.45
+        said += 1
+        g.cues.append(.voice(Synth.voiceIndex(v, k, take == 0 ? 1 : 0), vol * soft))
         wait = v.shape.len * 0.86
     }
 }

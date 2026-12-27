@@ -58,6 +58,13 @@ final class Shift: Scene {
     var slipT = -1.0, slips = 0, goodSlips = 0, badSlips = 0, wrongs = 0, dropped = 0,
         properRefusals = 0, violations: [String] = [], legit = 0, usedJacks: Set<Int> = []
     var speech = Speech()
+    /// The pair whose cables are lit up, since when, and whether the button is still down.
+    var glow: (pair: Int, at: Double)?, pressed = false
+    /// Money lost on the spot: where on the board, when.
+    var losses: [(x: Int, y: Int, at: Double)] = [], lost = 0
+    var trouble: [(at: Double, kind: Trouble)] = [], tip: (String, Double)?
+    var crossedUntil = -1.0, lampsDue = false, deadRow: Int?, deadUntil = -1.0
+    var frost = [Double](repeating: 0, count: 53 * 20), frostUntil = -1.0, wiped = (-1, -1)
     static let boardTop = 62, cellW = 46, cellH = 31, gridX = 50
 
     override init(_ g: Game) {
@@ -88,6 +95,7 @@ final class Shift: Scene {
         } else if night == 11 || night == 13 {
             darkMarks = [0.5]
         }
+        trouble = Shift.troubles[night] ?? []
         gapT = info.gap - 3
     }
     static func hole(_ i: Int) -> (Int, Int) { (50 + i * 82, 268) }
@@ -185,6 +193,17 @@ final class Shift: Scene {
         a.patience = night == 1 ? 90 : 48
         calls.append(a)
         g.sfx(.buzz)
+        if lampsDue && night < 14 {
+            lampsDue = false
+            deadRow = d.from / 10
+            deadUntil = t + 75
+            g.sfx(.power)
+            tip = (
+                L(
+                    "The lamps in row %@ have burnt out. Watch for a number plate that rattles.",
+                    d.from / 10), t + 12
+            )
+        }
     }
     /// May this ambient call come tonight? Conditional calls say themselves who has to be there.
     func fits(_ c: CallDef) -> Bool {
@@ -242,6 +261,8 @@ final class Shift: Scene {
         let wantDark = t < darkUntil ? 1.0 : 0.0
         if dark > 0.9 && wantDark == 0 { g.sfx(.relay) }
         dark += (wantDark - dark) * min(1, dt0 * 5)
+        troubles(dt0)
+        if pressed { glow?.at = t }
         gapT += dt
         let waiting = calls.filter { $0.phase == .waiting }.count
         let live = calls.filter { !$0.resolved }.count
@@ -369,6 +390,12 @@ final class Shift: Scene {
             a.page.lines.append(
                 Page.L(who: "-", text: L("(you weren't listening)"), offence: nil, shown: 99))
         }
+        if t < crossedUntil, let j = listening, j != i, let b = pairs[j].call, b.phase == .talking {
+            // the other conversation leaks into this one
+            for k in b.page.lines.indices { b.page.lines[k].shown = 999 }
+            b.page.lines.append(Page.L(who: "-", text: "~ " + l.text, offence: nil, shown: 999))
+            g.sfx(.relay, 0.5)
+        }
     }
     func garble(_ s: String, _ k: Int) -> String {
         guard night == 10 else { return s }
@@ -398,7 +425,7 @@ final class Shift: Scene {
     func fail(_ a: ActiveCall, _ msg: String) {
         dropped += 1
         g.sfx(.error)
-        note(msg, P.redHi)
+        note(msg + lose(a.def.from), P.redHi)
         fire(a, "refuse")
         fire(a, "done")
     }
@@ -450,7 +477,7 @@ final class Shift: Scene {
                 Page.L(
                     who: "-", text: L("%@, %@: \"Wrong number, colleague.\"", n, Directory.name(n)),
                     offence: nil, shown: 0))
-            note(L("Wrong line: %@.", n), P.redHi)
+            note(L("Wrong line: %@.", n) + lose(n), P.redHi)
         }
     }
     /// Pulling the plugs: refuses, cuts or clears, depending on how far the call has got.
@@ -576,9 +603,9 @@ final class Shift: Scene {
         if properRefusals > 0 {
             add(L("Refused by the rules: %@", properRefusals), properRefusals * 3, P.green)
         }
-        if wrongs > 0 { add(L("Wrong numbers: %@", wrongs), -wrongs * 5, P.red) }
+        if wrongs > 0 { add(L("Wrong numbers: %@", "\(wrongs) x 5 \(coin)"), -wrongs * 5, P.red) }
         if dropped > 0 && night < 14 {
-            add(L("Lost, cut or refused: %@", dropped), -dropped * 5, P.red)
+            add(L("Lost, cut or refused: %@", "\(dropped) x 5 \(coin)"), -dropped * 5, P.red)
         }
         if goodSlips > 0 {
             add(
@@ -694,6 +721,7 @@ final class Shift: Scene {
                     ? abs(Int(p.0) - x) < 10 && abs(Int(p.1) - y) < 10
                     : abs(Int(p.0) - x) < 12 && y > Int(p.1) - 18 && y < Int(p.1) + 20
                 if hit {
+                    if at != nil { light(i) }
                     drag = (i, red, at, x, y)
                     g.sfx(.click, 0.6)
                     return
@@ -703,12 +731,15 @@ final class Shift: Scene {
         for i in pairs.indices {
             let h = Shift.hole(i)
             if abs(x - h.0) < 32 && y > 284 && y < 356 {
+                light(i)
                 listen(i)
                 return
             }
         }
+        if let i = cable(x, y) { light(i) }
     }
     override func up(_ x: Int, _ y: Int) {
+        pressed = false
         guard let d = drag else { return }
         drag = nil
         let i = d.pair
@@ -741,7 +772,15 @@ final class Shift: Scene {
         switch k {
         case "1", "2", "3", "4":
             let i = Int(k)! - 1
-            if i < pairs.count { if pairs[i].call?.phase == .done { pull(i) } else { listen(i) } }
+            if i < pairs.count {
+                if pairs[i].call?.phase == .done {
+                    pull(i)
+                } else {
+                    light(i)
+                    pressed = false
+                    listen(i)
+                }
+            }
         case "r": report()
         case "c": cough()
         case "tab":
@@ -883,6 +922,10 @@ final class Shift: Scene {
         c.text(info.date, 6, 4, .tiny, P.creamLo)
         c.textC(clockText, 212, 4, .tiny, P.lamp)
         c.text("\(g.state.lei) \(coin)", 262, 4, .tiny, P.brassHi)
+        if lost > 0 {
+            c.text(
+                "-\(lost)", 268 + Font.tiny.width("\(g.state.lei) \(coin)"), 4, .tiny, P.redHi)
+        }
         c.text(
             L("File: %@", susWord(g.state.sus)), 318, 4, .tiny,
             g.state.sus >= 50 ? P.redHi : P.creamLo)
@@ -898,6 +941,7 @@ final class Shift: Scene {
             let j = Shift.jack(n)
             c.textC(Directory.byN[n]?.tag ?? "", j.0 - 5, j.1 + 11, .tiny, P.snow2)
         }
+        drawFrost(c)
         drawDesk(c)
         drawPanel(c)
         if dark > 0.03 {  // lights out, except round the pocket torch in your hand
@@ -923,23 +967,39 @@ final class Shift: Scene {
             let x = j.0 - 19
             let y = j.1 - 6
             let late = a.timer > a.patience * 0.65
+            if deadRow == a.def.from / 10 {  // no lamp: the number plate rattles
+                let dx = Int((sin(t * 44) * 1.6).rounded())
+                let dy = Int((cos(t * 37) * 1.3).rounded())
+                c.rect(j.0 - 25, j.1 - 1, 13, 10, P.black)
+                c.rect(j.0 - 24 + dx, j.1 + dy, 11, 8, late ? P.redHi : P.white)
+                c.textC("\(a.def.from)", j.0 - 18 + dx, j.1 + 2 + dy, .tiny, P.ink)
+                continue
+            }
             if Int(a.timer * (late ? 7 : 3)) % 2 == 0 {
                 c.ditherEllipse(x, y, 11, 10, P.lamp, 6)
                 c.disc(x, y, 4, late ? P.redHi : P.lamp)
                 c.disc(x - 1, y - 1, 1, P.white)
             }
         }
-        for i in pairs.indices {
+        let lit = litPair
+        for i in pairs.indices where i != lit {
             for red in [true, false] {
                 let at = red ? pairs[i].redAt : pairs[i].creamAt
                 let dr = drag.map { $0.pair == i && $0.red == red } ?? false
                 if at != nil || dr || moving(i, red) {
-                    (red ? pairs[i].ropeR : pairs[i].ropeC).draw(
-                        c, red ? P.red : P.cream, red ? P.redHi : P.creamHi,
-                        red ? P.redLo : P.creamLo)
+                    let rope = red ? pairs[i].ropeR : pairs[i].ropeC
+                    if lit != nil && !dr {  // step back, so that the lit pair stands out
+                        let (m, l) = red ? (P.redLo, rgb(0x3a1012)) : (P.greyLo, P.ink)
+                        rope.draw(c, m, m, l)
+                    } else {
+                        rope.draw(
+                            c, red ? P.red : P.cream, red ? P.redHi : P.creamHi,
+                            red ? P.redLo : P.creamLo)
+                    }
                 }
             }
         }
+        if let i = lit { drawLit(c, i) }
         for i in pairs.indices {
             for red in [true, false] {
                 let p = red ? pairs[i].red : pairs[i].cream
@@ -958,6 +1018,14 @@ final class Shift: Scene {
             c.frame(p.0 - 10, p.1 - 10, 21, 21, P.white)
             c.rect(p.0 - 8, p.1 - 20, 17, 9, P.black)
             c.textC("\(j)", p.0, p.1 - 18, .tiny, P.white)
+        }
+        if let i = lit { labelLit(c, i) }
+        for l in losses where t - l.at < 2.2 {
+            let y = max(16, l.y - 16 - Int((t - l.at) * 14))
+            let s = "-5 \(coin)"
+            let w = Font.head.width(s) + 8
+            c.rect(l.x - w / 2, y - 2, w, 16, P.black)
+            c.textC(s, l.x, y, .head, P.redHi)
         }
         if slipT >= 0 {
             let y = 186 - Int(slipT * slipT * 230)
@@ -1159,6 +1227,7 @@ final class Shift: Scene {
     }
     var hint: String? {
         if ended || arrived == 0 { return nil }
+        if let e = tip, t < e.1 { return e.0 }
         let idleRed = calls.contains { $0.phase == .waiting }
         let a = listening.flatMap { pairs[$0].call }
         if night == 1 && arrived <= 4 {
@@ -1211,5 +1280,144 @@ final class Shift: Scene {
             return L("Who's the Rooster? Listen for purple ink, bad spelling, night work.")
         }
         return nil
+    }
+}
+
+// MARK: - The lit pair, money lost, and things that go wrong
+enum Trouble { case crossed, lamps, frost }
+
+extension Shift {
+    /// When things go wrong, as a part of the night. Power cuts have their own marks.
+    static let troubles: [Int: [(at: Double, kind: Trouble)]] = [
+        3: [(0.4, .lamps)], 6: [(0.3, .crossed), (0.7, .crossed)], 8: [(0.25, .frost)],
+        9: [(0.35, .lamps), (0.7, .crossed)], 10: [(0.45, .frost)], 12: [(0.35, .crossed)],
+    ]
+    func troubles(_ dt: Double) {
+        if let e = trouble.first, clockP >= e.at {
+            trouble.removeFirst()
+            switch e.kind {
+            case .crossed:
+                crossedUntil = t + 50
+                g.sfx(.relay)
+                tip = (
+                    L("Crossed lines. For a while you'll hear bits of the other calls too."), t + 10
+                )
+            case .lamps: lampsDue = true  // the next caller is the one you can't see
+            case .frost:
+                frostUntil = t + 70
+                g.sfx(.power, 0.6)
+                tip = (
+                    L("The heating's gone and the board's freezing over. Wipe it with the mouse."),
+                    t + 12
+                )
+            }
+        }
+        if deadRow != nil && t > deadUntil {
+            note(L("Somebody's changed the lamps in row %@.", deadRow!), P.green)
+            deadRow = nil
+            g.sfx(.relay)
+        }
+        // frost creeps in, melts at the end, and a sleeve clears it for a few seconds
+        let on = t < frostUntil
+        guard on || frost.contains(where: { $0 > 0 }) else { return }
+        for k in frost.indices {
+            let top = 0.55 + Double(Art.hash(k, 5) % 45) / 100
+            frost[k] = on ? min(top, frost[k] + dt * 0.09) : max(0, frost[k] - dt * 0.35)
+        }
+        if on, wiped != (g.mx, g.my) {
+            let from = wiped.0 < 0 ? (g.mx, g.my) : wiped
+            let n = max(1, (abs(g.mx - from.0) + abs(g.my - from.1)) / 8)
+            for s in 0...n {
+                let x = (from.0 + (g.mx - from.0) * s / n - 4) / 8
+                let y = (from.1 + (g.my - from.1) * s / n - 60) / 8
+                for v in (y - 2)...(y + 2) {
+                    for u in (x - 2)...(x + 2)
+                    where u >= 0 && v >= 0 && u < 53 && v < 20
+                        && (u - x) * (u - x) + (v - y) * (v - y) < 7
+                    {
+                        frost[v * 53 + u] = -0.45
+                    }
+                }
+            }
+        }
+        wiped = (g.mx, g.my)
+    }
+    func drawFrost(_ c: Canvas) {
+        guard frost.contains(where: { $0 > 0.02 }) else { return }
+        for y in 0..<156 {
+            for x in 0..<413 {
+                let u = min(51, x / 8)
+                let v = min(18, y / 8)
+                let fx = Double(x - u * 8) / 8
+                let fy = Double(y - v * 8) / 8
+                let k = v * 53 + u
+                let a = max(0, frost[k]) * (1 - fx) + max(0, frost[k + 1]) * fx
+                let b = max(0, frost[k + 53]) * (1 - fx) + max(0, frost[k + 54]) * fx
+                let f = a * (1 - fy) + b * fy
+                if f <= 0.02 { continue }
+                let grain = Art.hash(x / 2 + y / 3, y / 2) % 6
+                if Int(f * 17) + grain - 2 > Canvas.bayer[(y & 3) * 4 + (x & 3)] {
+                    c.set(4 + x, 61 + y, grain > 3 ? P.snow : P.snow2)
+                }
+            }
+        }
+    }
+
+    /// Takes five lei where the player can see it. Returns the words to go with the message.
+    func lose(_ n: Int) -> String {
+        guard night < 14 else { return "" }  // the last night isn't paid by the call
+        let j = Shift.jack(n)
+        losses.append((j.0, j.1, t))
+        lost += 5
+        return "  -5 \(coin)"
+    }
+
+    /// Lights up both cables of a pair and the two stations they lead to.
+    func light(_ i: Int) {
+        guard pairs[i].redAt != nil else { return }
+        glow = (i, t)
+        pressed = true
+    }
+    var litPair: Int? {
+        guard let w = glow, t - w.at < 4, pairs[w.pair].redAt != nil else { return nil }
+        return w.pair
+    }
+    /// The pair whose cable passes under this point.
+    func cable(_ x: Int, _ y: Int) -> Int? {
+        var best: (d: Double, i: Int)?
+        for i in pairs.indices {
+            for (at, r) in [(pairs[i].redAt, pairs[i].ropeR), (pairs[i].creamAt, pairs[i].ropeC)]
+            where at != nil {
+                let d = r.distance(Double(x), Double(y))
+                if d < 7 && d < best?.d ?? 99 { best = (d, i) }
+            }
+        }
+        return best?.i
+    }
+    func drawLit(_ c: Canvas, _ i: Int) {
+        for (at, r) in [(pairs[i].redAt, pairs[i].ropeR), (pairs[i].creamAt, pairs[i].ropeC)]
+        where at != nil { r.outline(c, P.lamp) }
+        for (red, at) in [(true, pairs[i].redAt), (false, pairs[i].creamAt)] where at != nil {
+            (red ? pairs[i].ropeR : pairs[i].ropeC).draw(
+                c, red ? P.red : P.cream, red ? P.redHi : P.creamHi, red ? P.redLo : P.creamLo,
+                shadow: false)
+            let p = red ? pairs[i].red : pairs[i].cream
+            c.disc(Int(p.0), Int(p.1), 9, P.lamp)
+        }
+        let h = Shift.hole(i)
+        c.frame(h.0 - 34, 279, 68, 76, P.lamp)
+        c.frame(h.0 - 35, 278, 70, 78, P.lamp)
+    }
+    func labelLit(_ c: Canvas, _ i: Int) {
+        for at in [pairs[i].redAt, pairs[i].creamAt] {
+            guard let n = at else { continue }
+            let j = Shift.jack(n)
+            let s = "\(n) \(Directory.name(n))"
+            let w = Font.body.width(s) + 8
+            let x = max(4, min(418 - w, j.0 - w / 2))
+            c.rect(x - 1, j.1 + 11, w + 2, 13, P.black)
+            c.rect(x, j.1 + 12, w, 11, P.lamp)
+            c.text(s, x + 4, j.1 + 14, .body, P.ink)
+        }
     }
 }

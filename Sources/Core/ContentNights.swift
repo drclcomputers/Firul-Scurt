@@ -45,6 +45,7 @@ enum Nights {
             brief: [
                 "You're the new night operator. I'm Major Dobre. I'm the reason the building is heated.",
                 "Tonight you only connect people. Answer, listen to who they want, put them through. A child could do it. The last man had eleven years to learn, and look at him.",
+                "You can't listen to everybody at once. Nobody can. Choose the calls that matter. And if you ever want to report something, send me a small note. There's a button for it: Send slip.",
                 "Tomorrow or the day after I'll ask you for something small. Good night.",
             ],
             rule: "Connect every caller to the line they ask for. Be polite. Do not chat.",

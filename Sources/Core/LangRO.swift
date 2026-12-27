@@ -233,6 +233,13 @@ enum LangRO {
         În zori, fă exact ce ți se spune.
         Lângă scaunul tău e o manetă. Te-ai întrebat la ce folosește?
         Nu ieși în față. Nici în bine, nici în rău. Doar rezistă.
+        Voci: complet
+        Voci: câteva silabe
+        Voci: deloc
+        S-au ars becurile de pe rândul %@. Urmărește plăcuța care tremură.
+        A schimbat cineva becurile de pe rândul %@.
+        S-au încurcat liniile. O vreme auzi și frânturi din celelalte convorbiri.
+        S-a oprit căldura și panoul a prins gheață. Șterge-l cu mouse-ul.
         &dir
         Comitetul Județean|COMITET
         Primăria|PRIMĂRIA
@@ -281,6 +288,7 @@ enum LangRO {
         ANGAJĂM OPERATOR DE NOAPTE|Centrala Telefonică nr. 3, Valea Rece. Dicție clară, mână sigură, dosar sănătos. Încăpere încălzită.
         Tu ești noul operator de noapte. Eu sunt maiorul Dobre. Din cauza mea e clădirea încălzită.
         În noaptea asta doar faci legături. Răspunzi, asculți pe cine vor, îi legi. Poate și un copil. Ultimul a avut unsprezece ani să învețe, și uită-te la el.
+        Nu poți să-i asculți pe toți deodată. Nimeni nu poate. Alege apelurile care contează. Iar dacă vrei vreodată să raportezi ceva, trimite-mi o mică înștiințare. Ai buton pentru asta: Trimite bilet.
         Mâine sau poimâine o să te rog ceva mărunt. Noapte bună.
         Leagă fiecare abonat cu linia cerută. Politicos. Fără conversație.
         %2

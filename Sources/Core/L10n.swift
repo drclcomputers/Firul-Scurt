@@ -339,5 +339,12 @@ public enum Loc {
         At first light, do exactly as you're told.
         There's a lever behind your chair. Have you never wondered what it's for?
         Don't stand out. Not for good, not for bad. Just hold on.
+        Voices: everything
+        Voices: a few syllables
+        Voices: none
+        The lamps in row %@ have burnt out. Watch for a number plate that rattles.
+        Somebody's changed the lamps in row %@.
+        Crossed lines. For a while you'll hear bits of the other calls too.
+        The heating's gone and the board's freezing over. Wipe it with the mouse.
         """#
 }

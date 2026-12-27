@@ -53,8 +53,27 @@ struct Rope {
         x[last] = bx
         y[last] = by
     }
-    func draw(_ c: Canvas, _ col: Px, _ hi: Px, _ lo: Px) {
+    /// How far a point is from the cable.
+    func distance(_ a: Double, _ b: Double) -> Double {
+        var best = 999.0
         for i in 0..<(Rope.n - 1) {
+            let dx = x[i + 1] - x[i]
+            let dy = y[i + 1] - y[i]
+            let l = max(0.001, dx * dx + dy * dy)
+            let k = max(0, min(1, ((a - x[i]) * dx + (b - y[i]) * dy) / l))
+            let u = a - x[i] - dx * k
+            let v = b - y[i] - dy * k
+            best = min(best, (u * u + v * v).squareRoot())
+        }
+        return best
+    }
+    func outline(_ c: Canvas, _ col: Px) {
+        for i in 0..<(Rope.n - 1) {
+            c.line(Int(x[i]), Int(y[i]), Int(x[i + 1]), Int(y[i + 1]), col, 8)
+        }
+    }
+    func draw(_ c: Canvas, _ col: Px, _ hi: Px, _ lo: Px, shadow: Bool = true) {
+        for i in 0..<(Rope.n - 1) where shadow {
             c.line(Int(x[i]) + 1, Int(y[i]) + 2, Int(x[i + 1]) + 1, Int(y[i + 1]) + 2, P.black, 3)
         }
         for i in 0..<(Rope.n - 1) {

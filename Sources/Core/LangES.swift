@@ -233,6 +233,13 @@ enum LangES {
         Al amanecer, haz exactamente lo que te digan.
         Detrás de tu silla hay una palanca. ¿Nunca te has preguntado para qué sirve?
         No destaques. Ni para bien ni para mal. Solo aguanta.
+        Voces: todo
+        Voces: unas sílabas
+        Voces: ninguna
+        Se han fundido las luces de la fila %@. Fíjate en la placa que tiembla.
+        Alguien ha cambiado las luces de la fila %@.
+        Líneas cruzadas. Durante un rato oirás también trozos de las otras llamadas.
+        Se ha ido la calefacción y el panel se hiela. Límpialo con el ratón.
         &dir
         Comité Comarcal|COMITÉ
         Ayuntamiento|AYUNTAM.
@@ -281,6 +288,7 @@ enum LangES {
         SE BUSCA OPERADOR DE NOCHE|Central Telefónica n.° 3, Valea Rece. Dicción clara, pulso firme, expediente saludable. Local con calefacción.
         Tú eres el nuevo operador de noche. Yo soy el mayor Dobre. Por mí tiene calefacción el edificio.
         Esta noche solo conectas a la gente. Contestas, escuchas con quién quieren hablar, los pasas. Lo haría un niño. El último tuvo once años para aprender, y míralo.
+        No puedes escuchar a todos a la vez. Nadie puede. Elige las llamadas que importan. Y si algún día quieres informar de algo, mándame una notita. Hay un botón para eso: Denunciar.
         Mañana o pasado te pediré una cosita. Buenas noches.
         Conecta a cada abonado con la línea que pida. Con educación. Sin charlar.
         %2

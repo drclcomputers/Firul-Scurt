@@ -233,6 +233,13 @@ enum LangDE {
         Tu im Morgengrauen genau, was man dir sagt.
         Hinter deinem Stuhl ist ein Hebel. Hast du dich nie gefragt, wozu?
         Fall nicht auf. Nicht im Guten, nicht im Schlechten. Halt einfach durch.
+        Stimmen: alles
+        Stimmen: ein paar Silben
+        Stimmen: keine
+        Die Lampen in Reihe %@ sind durchgebrannt. Achte auf das Schild, das klappert.
+        Jemand hat die Lampen in Reihe %@ gewechselt.
+        Leitungen gekreuzt. Eine Weile hörst du auch Fetzen aus den anderen Gesprächen.
+        Die Heizung ist aus, der Schrank friert zu. Wisch ihn mit der Maus frei.
         &dir
         Kreiskomitee|KOMITEE
         Rathaus|RATHAUS
@@ -281,6 +288,7 @@ enum LangDE {
         NACHTVERMITTLER GESUCHT|Fernsprechamt Nr. 3, Valea Rece. Klare Aussprache, ruhige Hände, gesunde Akte. Beheizte Räume.
         Du bist der neue Nachtvermittler. Ich bin Major Dobre. Ich bin der Grund, warum das Gebäude beheizt ist.
         Heute Nacht verbindest du nur. Abnehmen, anhören, wen sie wollen, durchstellen. Das kann ein Kind. Der Letzte hatte elf Jahre Zeit, es zu lernen, und sieh ihn dir an.
+        Du kannst nicht allen gleichzeitig zuhören. Das kann keiner. Such dir die Gespräche aus, die zählen. Und wenn du mal etwas melden willst, schick mir eine kleine Notiz. Dafür gibt es einen Knopf: Melden.
         Morgen oder übermorgen bitte ich dich um eine Kleinigkeit. Gute Nacht.
         Jeden Anrufer mit der gewünschten Leitung verbinden. Höflich. Ohne Geplauder.
         %2

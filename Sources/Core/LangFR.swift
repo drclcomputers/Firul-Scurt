@@ -233,6 +233,13 @@ enum LangFR {
         À l'aube, fais exactement ce qu'on te dit.
         Il y a un levier derrière ta chaise. Tu ne t'es jamais demandé à quoi il sert ?
         Ne te fais pas remarquer. Ni en bien, ni en mal. Tiens bon, c'est tout.
+        Voix : tout
+        Voix : quelques syllabes
+        Voix : aucune
+        Les lampes de la rangée %@ ont grillé. Guette la plaque qui tremble.
+        On a changé les lampes de la rangée %@.
+        Lignes croisées. Pendant un moment, tu entendras aussi des bribes des autres appels.
+        Plus de chauffage : le tableau gèle. Essuie-le avec la souris.
         &dir
         Comité du comté|COMITÉ
         Mairie|MAIRIE
@@ -281,6 +288,7 @@ enum LangFR {
         ON CHERCHE OPÉRATEUR DE NUIT|Central téléphonique n° 3, Valea Rece. Diction claire, main sûre, dossier en bonne santé. Locaux chauffés.
         Tu es le nouvel opérateur de nuit. Je suis le major Dobre. C'est à cause de moi que le bâtiment est chauffé.
         Cette nuit, tu te contentes de relier les gens. Tu réponds, tu écoutes qui ils veulent, tu les passes. Un enfant saurait faire. Le dernier a eu onze ans pour apprendre, et regarde-le.
+        Tu ne peux pas écouter tout le monde à la fois. Personne ne peut. Choisis les appels qui comptent. Et si un jour tu veux signaler quelque chose, envoie-moi un petit mot. Il y a un bouton pour ça : Dénoncer.
         Demain ou après-demain, je te demanderai un petit quelque chose. Bonne nuit.
         Relier chaque abonné à la ligne demandée. Poliment. Sans bavarder.
         %2

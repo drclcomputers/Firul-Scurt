@@ -296,6 +296,123 @@ public enum Film {
 }
 /// Puts single screens on stage for visual checks.
 public enum Gallery {
+    static func troubles(_ g: Game) -> [(String, () -> Void)] {
+        func shift(_ n: Int, _ seconds: Double) -> Shift {
+            g.state = GameState()
+            g.state.night = n
+            g.state.known = Set(Directory.lines.map { $0.n })
+            let s = Shift(g)
+            let b = Bot(g, .honest)
+            g.scene = s
+            for _ in 0..<Int(seconds * 30) {
+                _ = b.step(1.0 / 30)
+                g.update(1.0 / 30)
+                g.cues.removeAll()
+            }
+            return s
+        }
+        func busiest(_ n: Int) -> Shift {
+            let s = shift(n, 20)
+            let b = Bot(g, .honest)
+            for _ in 0..<3000 where s.pairs.filter({ $0.creamAt != nil }).count < 3 {
+                _ = b.step(1.0 / 30)
+                g.update(1.0 / 30)
+                g.cues.removeAll()
+            }
+            return s
+        }
+        return [
+            ("t_plain", { _ = busiest(7) }),
+            (
+                "t_lit",
+                {
+                    let s = busiest(7)
+                    s.light(s.pairs.firstIndex { $0.creamAt != nil } ?? 0)
+                }
+            ),
+            (
+                "t_loss",
+                {
+                    let s = busiest(7)
+                    if let i = s.pairs.firstIndex(where: { $0.call?.phase == .talking }) {
+                        s.pull(i)
+                    }
+                    for _ in 0..<20 { g.update(1.0 / 30) }
+                }
+            ),
+            (
+                "t_frost",
+                {
+                    let s = shift(8, 25)
+                    s.frostUntil = s.t + 60
+                    g.mouse(620, 300)
+                    for _ in 0..<400 { g.update(1.0 / 30) }
+                    for x in 0..<30 {
+                        g.mouse(60 + x * 9, 110 + x)
+                        g.update(1.0 / 30)
+                    }
+                    s.tip = (
+                        L(
+                            "The heating's gone and the board's freezing over. Wipe it with the mouse."
+                        ), s.t + 9
+                    )
+                }
+            ),
+            (
+                "t_lamps",
+                {
+                    let s = shift(3, 0)
+                    s.clockP = 0.41
+                    for _ in 0..<150 { g.update(1.0 / 30) }
+                }
+            ),
+            (
+                "t_crossed",
+                {
+                    let s = busiest(6)
+                    let b = Bot(g, .honest)
+                    for _ in 0..<6000
+                    where s.page?.lines.filter({ $0.text.hasPrefix("~") }).count ?? 0 < 2 {
+                        s.crossedUntil = s.t + 60
+                        _ = b.step(1.0 / 30)
+                        g.update(1.0 / 30)
+                        g.cues.removeAll()
+                    }
+                }
+            ),
+            (
+                "t_sheet",
+                {
+                    let s = busiest(7)
+                    s.wrongs = 2
+                    s.dropped = 3
+                    let a = Audit(g, s)
+                    a.t = 99
+                    a.shown = a.rows.count
+                    g.scene = a
+                }
+            ),
+            (
+                "t_pause",
+                {
+                    _ = shift(8, 30)
+                    g.hold()
+                }
+            ),
+            (
+                "t_major",
+                {
+                    g.paused = false
+                    g.state.night = 1
+                    let b = Briefing(g)
+                    b.t = 9
+                    b.page = 2
+                    b.shown = 999
+                    g.scene = b
+                }
+            ),
+        ]
+    }
     public static func shots(_ g: Game) -> [(String, () -> Void)] {
         var o: [(String, () -> Void)] = [
             ("title", { g.scene = Title(g) }),
@@ -381,6 +498,7 @@ public enum Gallery {
                     }
                 ))
         }
+        o += troubles(g)
         for h in Content.home where ["h3", "h6", "h9", "h10", "h13"].contains(h.id) {
             o.append(
                 (
@@ -481,6 +599,78 @@ public enum Gallery {
     }
 }
 public enum Validate {
+    /// Things a simulated player never touches: lit cables, money shown on the spot, and the three troubles.
+    static func controls(_ e: inout [String]) {
+        func check(_ ok: Bool, _ what: String) { if !ok { e.append("shift: " + what) } }
+        func start(_ night: Int) -> (Game, Shift) {
+            let g = Game(saveURL: nil, lang: Loc.lang)
+            g.state.night = night
+            let s = Shift(g)
+            g.scene = s
+            return (g, s)
+        }
+        func wait(_ g: Game, _ seconds: Double) {
+            for _ in 0..<Int(seconds * 60) { g.update(1.0 / 60) }
+        }
+        // answer, light the pair up from its instrument and from the cable itself
+        let (g, s) = start(4)
+        wait(g, 5)
+        if let a = s.calls.first {
+            s.answer(0, a.def.from)
+            wait(g, 1)
+            check(s.litPair == nil, "nothing is lit by itself")
+            let h = Shift.hole(0)
+            g.down(h.0, 320)
+            check(s.litPair == 0, "the instrument lights its cables")
+            wait(g, 6)
+            check(s.litPair == 0, "they stay lit while the button is down")
+            g.up(h.0, 320)
+            wait(g, 5)
+            check(s.litPair == nil, "and go out after a while")
+            let r = s.pairs[0].ropeR
+            check(s.cable(Int(r.x[6]), Int(r.y[6])) == 0, "the cable can be clicked")
+            check(s.cable(20, 40) == nil, "the window isn't a cable")
+            // refusing it costs five lei, there and then, and on the sheet
+            let lawful = s.forbidden(a) == nil
+            s.pull(0)
+            check(s.lost == (lawful ? 5 : 0) && s.losses.count == s.lost / 5, "money lost is shown")
+            let sheet = s.settle().filter { $0.1 == "-5" }.count
+            check(sheet == s.lost / 5, "money lost is on the sheet")
+        } else {
+            e.append("shift: no call")
+        }
+        // frost comes, a sleeve clears it, and it goes
+        let (f, z) = start(8)
+        z.clockP = 0.26
+        f.mouse(600, 300)
+        wait(f, 12)
+        check(z.frost.filter { $0 > 0.4 }.count > 900, "frost")
+        for x in 0..<40 {
+            f.mouse(10 + x * 10, 100)
+            f.update(1.0 / 60)
+        }
+        check(z.frost[5 * 53 + 20] < 0.05, "frost is wiped")
+        wait(f, 80)
+        check(!z.frost.contains { $0 > 0 }, "frost melts")
+        // the lamps go in the row of the next caller, and come back
+        let (l, w) = start(3)
+        w.clockP = 0.41
+        wait(l, 6)
+        check(w.deadRow != nil && w.deadRow == w.calls.last.map { $0.def.from / 10 }, "lamps")
+        wait(l, 80)
+        check(w.deadRow == nil, "lamps are changed")
+        // voices
+        for v in Voices.allCases {
+            let q = Game(saveURL: nil, lang: Loc.lang)
+            q.voices = v
+            var sp = Speech()
+            var n = 0
+            let line = String(repeating: "la ", count: 40)
+            for i in 0..<line.count { sp.say(q, line, i, i + 1, .man, 0.04) }
+            for c in q.cues { if case .voice = c { n += 1 } }
+            check(v == .all ? n > 8 : v == .few ? n == 4 : n == 0, "voices \(v)")
+        }
+    }
     public static func run() -> [String] {
         var e: [String] = Loc.problems
         let known = Set(Directory.lines.map { $0.n })
@@ -596,6 +786,22 @@ public enum Validate {
             for b in n.brief { fits("briefing \(i + 1)", F.wrap(b, 328).count * 12, 150) }
             fits("rule \(i + 1)", Font.tiny.wrap(n.rule, 200).count, 4)
         }
+        controls(&e)
+        for s in Game.voiceLabels { fits(s, F.width(L(s)), 160) }
+        for s in [
+            L("The lamps in row %@ have burnt out. Watch for a number plate that rattles.", 5),
+            L("Crossed lines. For a while you'll hear bits of the other calls too."),
+            L("The heating's gone and the board's freezing over. Wipe it with the mouse."),
+        ] { fits("tip", F.wrap(s, 196).count, 5) }
+        let five = "  -5 \(coin)"
+        for s in [
+            L("Line %@ gave up waiting.", 58), L("You refused line %@.", 58),
+            L("You cut line %@ off.", 58), L("Wrong line: %@.", 58),
+        ] { fits("message \(s)", F.width(s + five), 400) }
+        for s in ["Wrong numbers: %@", "Lost, cut or refused: %@"] {
+            fits(s, F.width(L(s, "10 x 5 \(coin)")), 262)
+        }
+        fits("purse", Font.tiny.width("999 \(coin)-45"), 48)
         fits("continue", F.width(L("Continue - %@% complete", 100)), 210)
         if EndingsPage.hints.count != Content.endings.count { e.append("ending hints") }
         for h in EndingsPage.hints { fits("hint", F.wrap(L(h), 440).count, 1) }

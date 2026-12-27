@@ -53,7 +53,7 @@ Pick one on the title screen, even halfway through a game.
 
 ![The same scene in Romanian, Russian, French and German](docs/languages.png)
 
-265 hand-written calls. Dozens of them only come because of something you did on an earlier night, and a new game starts with the ones you haven't heard. There are eight endings, with a hint for each on the title screen.
+265 hand-written calls. Dozens of them only come because of something you did on an earlier night, and a new game starts with the ones you haven't heard. Some nights the board itself lets you down: burnt-out lamps, crossed lines, frost. There are eight endings, with a hint for each on the title screen.
 
 ## Install
 
@@ -97,12 +97,13 @@ The script fetches SDL2 from its official releases and puts everything the game 
 | Refuse or cut off                  | Pull a plug out and let go                                       |
 | Clear a finished pair (green lamp) | Click either plug, or press its number                           |
 | Listen in                          | `LISTEN` under a pair, or `1` to `4`                             |
+| See which cable is which           | Press a pair's instrument, or either of its cables               |
 | Report                             | Click the words in the transcript, then **Send slip** (`R`)      |
 | Warn them                          | **Cough** (`C`)                                                  |
 | Older transcripts                  | `←` `→`                                                          |
 | Directory / directives             | `Tab`                                                            |
 | Speed up talk                      | Hold `Space`                                                     |
-| Hold                               | `Esc`                                                            |
+| Hold, sound, voices                | `Esc`                                                            |
 | Full screen                        | Mac: the green button. Linux and Windows: `F11`                  |
 
 The game saves at the start of every night and deletes the save when you reach an ending. The title screen shows how far your saved game is and how many of the eight endings you have found.

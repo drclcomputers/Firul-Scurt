@@ -44,6 +44,7 @@ class Scene {
 struct Settings: Codable {
     var lang = Lang.system, sound = true, scanlines = true
     var endings: [String]? = nil  // ids of the endings reached so far; missing in files from older versions
+    var voices: Voices? = nil
     var heard: [String]? = nil  // ambient calls heard in any game, so that the next one starts with others
     static func file(_ save: URL?) -> URL? {
         save?.deletingLastPathComponent().appendingPathComponent("settings.json")
@@ -66,13 +67,14 @@ struct Settings: Codable {
 public final class Game {
     /// Shown on the title screen. For a new release, change it here and in
     /// Support/Info.plist, then push the tag "v" + version.
-    public static let version = "1.6"
-    public static let build = "10"
+    public static let version = "1.7"
+    public static let build = "11"
     public static let W = 640, H = 360
     public let canvas = Canvas(W, H)
     public var cues: [Cue] = []
     public var state = GameState()
     public var scanlines = true, sound = true, quit = false
+    public var voices = Voices.few
     public var mx = 320, my = 180
     public var fast = false  // Space held: conversations run faster
     public internal(set) var endings: [String] = []
@@ -90,6 +92,7 @@ public final class Game {
         sound = s.sound
         endings = s.endings ?? []
         heard = Set(s.heard ?? [])
+        voices = s.voices ?? .few
         if lang != Loc.lang || Content.home.isEmpty { Loc.set(lang ?? s.lang) }
         scene = Title(self)
         cues.append(.music(.title))
@@ -106,7 +109,7 @@ public final class Game {
     // MARK: flow
     func saveSettings() {
         Settings(
-            lang: Loc.lang, sound: sound, scanlines: scanlines, endings: endings,
+            lang: Loc.lang, sound: sound, scanlines: scanlines, endings: endings, voices: voices,
             heard: heard.sorted()
         ).store(saveURL)
     }
@@ -226,20 +229,24 @@ public final class Game {
     ]
     var pauseButtons: [Button] {
         [
-            Button(x: 260, y: 130, w: 120, h: 20, label: L("Resume")),
-            Button(x: 260, y: 156, w: 120, h: 20, label: sound ? L("Sound: on") : L("Sound: off")),
+            Button(x: 235, y: 110, w: 170, h: 20, label: L("Resume")),
+            Button(x: 235, y: 136, w: 170, h: 20, label: sound ? L("Sound: on") : L("Sound: off")),
             Button(
-                x: 260, y: 182, w: 120, h: 20,
+                x: 235, y: 162, w: 170, h: 20, label: L(Game.voiceLabels[voices.rawValue]),
+                on: sound),
+            Button(
+                x: 235, y: 188, w: 170, h: 20,
                 label: scanlines ? L("Scanlines: on") : L("Scanlines: off")),
-            Button(x: 260, y: 208, w: 120, h: 20, label: L("Leave the shift")),
+            Button(x: 235, y: 214, w: 170, h: 20, label: L("Leave the shift")),
         ]
     }
+    static let voiceLabels = ["Voices: everything", "Voices: a few syllables", "Voices: none"]
     func drawPause(_ c: Canvas) {
         c.dither(0, 0, 640, 360, P.black, 10)
-        c.bevel(236, 92, 168, 152, P.wood2, P.woodHi, P.black)
-        c.textC(L("LINE ON HOLD"), 320, 106, .head, P.creamHi)
+        c.bevel(216, 74, 208, 174, P.wood2, P.woodHi, P.black)
+        c.textC(L("LINE ON HOLD"), 320, 88, .head, P.creamHi)
         for b in pauseButtons { b.draw(c, self) }
-        c.textC(L("Progress is saved at the start of each night."), 320, 252, .tiny, P.snow2)
+        c.textC(L("Progress is saved at the start of each night."), 320, 254, .tiny, P.snow2)
     }
     public func mouse(_ x: Int, _ y: Int) {
         mx = max(0, min(639, x))
@@ -256,8 +263,10 @@ public final class Game {
             } else if b[1].hit(x, y) {
                 sound.toggle()
             } else if b[2].hit(x, y) {
-                scanlines.toggle()
+                if sound { voices = Voices(rawValue: (voices.rawValue + 1) % 3)! }
             } else if b[3].hit(x, y) {
+                scanlines.toggle()
+            } else if b[4].hit(x, y) {
                 paused = false
                 go { Title(self) }
             }
